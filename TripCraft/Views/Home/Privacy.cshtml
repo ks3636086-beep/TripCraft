@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<!-- Stylish Privacy Header Banner -->
+<section class="tc-privacy-hero mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="tc-privacy-pill">Trust &amp; Transparency</span>
+            <h1 class="tc-privacy-title mt-2 mb-2">Privacy Policy</h1>
+            <p class="tc-privacy-subtitle mb-0">
+                Your travel dreams matter — and so does your privacy. Here is how TripCraft handles your information safely.
+            </p>
+        </div>
+        <div class="tc-privacy-meta">
+            <span class="d-block small text-uppercase opacity-75">Last Updated</span>
+            <strong>December 2026</strong>
+        </div>
+    </div>
+</section>
+
+<!-- Policy Cards Grid -->
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="tc-privacy-card h-100">
+            <div class="tc-privacy-icon">01</div>
+            <h5 class="tc-info-title">Information We Collect</h5>
+            <p class="tc-info-text mb-0">
+                When you submit a trip inquiry or request a package quote, we collect your name, phone number, email address, preferred travel dates, and guest count solely to craft your itinerary.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="tc-privacy-card h-100">
+            <div class="tc-privacy-icon">02</div>
+            <h5 class="tc-info-title">How We Use Your Data</h5>
+            <p class="tc-info-text mb-0">
+                Your contact details are used strictly to respond to your inquiries, share customized travel packages, and coordinate confirmed bookings with verified hotel and airline partners.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="tc-privacy-card h-100">
+            <div class="tc-privacy-icon">03</div>
+            <h5 class="tc-info-title">Data Security &amp; Protection</h5>
+            <p class="tc-info-text mb-0">
+                We never sell, rent, or trade your personal data. All inquiry records are stored securely and accessed only by authorized TripCraft travel coordinators.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="tc-privacy-card h-100">
+            <div class="tc-privacy-icon">04</div>
+            <h5 class="tc-info-title">Your Rights &amp; Choices</h5>
+            <p class="tc-info-text mb-0">
+                You may request to review, update, or delete your trip inquiry details at any time by contacting our support team.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Contact Strip -->
+<div class="tc-privacy-cta d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h5 class="mb-1 fw-bold">Have questions about your privacy?</h5>
+        <p class="mb-0 text-muted">Write to us at <strong>hello@tripcraft.com</strong> or call <strong>+91 98765 43210</strong>.</p>
+    </div>
+    <a class="btn tc-btn-primary" asp-controller="TripInquiries" asp-action="Create">Contact Travel Desk</a>
+</div>

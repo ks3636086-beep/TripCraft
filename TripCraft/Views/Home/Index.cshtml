@@ -1,0 +1,628 @@
+@{
+    ViewData["Title"] = "Home";
+    ViewData["FullWidth"] = true;
+}
+
+<!-- Hero Section -->
+<section class="tc-hero">
+    <div class="tc-hero-bg" style="background-image: url('@Url.Content("~/images/hero-travel.jpg")');"></div>
+    <div class="tc-hero-overlay"></div>
+
+    <div class="container position-relative tc-hero-content">
+        <div class="row align-items-center gy-4">
+            <!-- Left Copy -->
+            <div class="col-lg-7">
+                <h1 class="tc-hero-title">
+                    Find Your<br />
+                    Dream Trip<br />
+                    Today
+                </h1>
+                <p class="tc-hero-subtitle">
+                    Curated travel experiences helping families and explorers discover scenic destinations, luxury stays, and stress-free holidays.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn tc-btn-primary tc-btn-lg" asp-controller="TourPackages" asp-action="Index">
+                        Browse Packages
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="ms-1">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                    <a class="btn tc-btn-white tc-btn-lg" asp-controller="TripInquiries" asp-action="Create">
+                        Plan a Trip
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-1">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Floating Search Card -->
+            <div class="col-lg-5">
+                <div class="tc-search-card">
+                    <h2 class="tc-search-title">Find Your Perfect Trip</h2>
+                    <form id="tcHeroSearchForm" asp-controller="TourPackages" asp-action="Index" method="get">
+                        <div class="mb-3">
+                            <label class="tc-search-label" for="searchDestination">Destination</label>
+                            <div class="tc-input-icon-wrap">
+                                <input type="text" id="searchDestination" name="destination" class="form-control tc-search-input" placeholder="Enter city or country" />
+                                <svg class="tc-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="tc-search-label" for="searchType">Trip Type</label>
+                            <select id="searchType" name="tripType" class="form-select tc-search-input">
+                                <option value="">All Experiences</option>
+                                <option value="Beach">Beach &amp; Island</option>
+                                <option value="Mountain">Mountain &amp; Adventure</option>
+                                <option value="Family">Family Holiday</option>
+                                <option value="Luxury">Luxury Escape</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="tc-search-label" for="searchBudget">Budget Range</label>
+                            <select id="searchBudget" name="budget" class="form-select tc-search-input">
+                                <option value="">Any Budget</option>
+                                <option value="under-30000">Under ₹30,000</option>
+                                <option value="30000-75000">₹30,000 – ₹75,000</option>
+                                <option value="above-75000">₹75,000+</option>
+                            </select>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <select name="days" class="form-select tc-search-input" aria-label="Duration">
+                                    <option value="">Duration</option>
+                                    <option value="3">3–5 Days</option>
+                                    <option value="6">6–8 Days</option>
+                                    <option value="10">10+ Days</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <select name="travelers" class="form-select tc-search-input" aria-label="Travelers">
+                                    <option value="">Travelers</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="6">6+ Guests</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn tc-btn-primary w-100 tc-search-submit">
+                            Search Packages
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trusted Partners Strip -->
+<section class="tc-partners-wrap">
+    <div class="container">
+        <div class="tc-partners-bar">
+            <span class="tc-partners-label">Trusted by Travel Partners</span>
+            <div class="tc-partners-list" id="tcPartnersList">
+                <span class="tc-partner-item">Skyscanner</span>
+                <span class="tc-partner-item">Booking.com</span>
+                <span class="tc-partner-item">Expedia</span>
+                <span class="tc-partner-item">TripAdvisor</span>
+                <span class="tc-partner-item">MakeMyTrip</span>
+                <span class="tc-partner-item">Airbnb</span>
+            </div>
+            <div class="tc-partners-arrows d-none d-md-flex gap-1">
+                <button type="button" class="tc-circle-arrow" id="tcPartnerPrev" aria-label="Previous partner">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="tc-circle-arrow" id="tcPartnerNext" aria-label="Next partner">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Tour Packages -->
+<section class="tc-featured-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="tc-section-title">Featured Tour Packages</h2>
+            <p class="tc-section-subtitle">Handpicked travel experiences crafted for you</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-xl-3 col-md-6">
+                <div class="tc-pkg-card">
+                    <div class="tc-pkg-img-wrap">
+                        <img src="~/images/pkg-bali.jpg" alt="Bali Tropical Escape" class="tc-pkg-img" />
+                        <button type="button" class="tc-wish-btn" aria-label="Save Bali Tropical Escape" data-pkg="bali">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <span class="tc-price-pill">₹48,999</span>
+                    </div>
+                    <div class="tc-pkg-body">
+                        <h3 class="tc-pkg-title">Bali Tropical Escape</h3>
+                        <p class="tc-pkg-loc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Ubud &amp; Seminyak, Bali
+                        </p>
+                        <div class="tc-pkg-meta">
+                            <span>6 Days / 5 Nights</span>
+                            <span>4★ Resort</span>
+                            <span>2+ Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-xl-3 col-md-6">
+                <div class="tc-pkg-card">
+                    <div class="tc-pkg-img-wrap">
+                        <img src="~/images/pkg-swiss.jpg" alt="Swiss Alps Panorama" class="tc-pkg-img" />
+                        <button type="button" class="tc-wish-btn" aria-label="Save Swiss Alps Panorama" data-pkg="swiss">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <span class="tc-price-pill">₹1,25,000</span>
+                    </div>
+                    <div class="tc-pkg-body">
+                        <h3 class="tc-pkg-title">Swiss Alps Panorama</h3>
+                        <p class="tc-pkg-loc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Interlaken &amp; Lucerne
+                        </p>
+                        <div class="tc-pkg-meta">
+                            <span>8 Days / 7 Nights</span>
+                            <span>Swiss Pass</span>
+                            <span>4+ Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-xl-3 col-md-6">
+                <div class="tc-pkg-card">
+                    <div class="tc-pkg-img-wrap">
+                        <img src="~/images/pkg-dubai.jpg" alt="Dubai Skyline Luxury" class="tc-pkg-img" />
+                        <button type="button" class="tc-wish-btn" aria-label="Save Dubai Skyline Luxury" data-pkg="dubai">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <span class="tc-price-pill">₹54,500</span>
+                    </div>
+                    <div class="tc-pkg-body">
+                        <h3 class="tc-pkg-title">Dubai Skyline Luxury</h3>
+                        <p class="tc-pkg-loc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Marina &amp; Downtown, Dubai
+                        </p>
+                        <div class="tc-pkg-meta">
+                            <span>5 Days / 4 Nights</span>
+                            <span>Desert Safari</span>
+                            <span>2+ Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-xl-3 col-md-6">
+                <div class="tc-pkg-card">
+                    <div class="tc-pkg-img-wrap">
+                        <img src="~/images/pkg-kerala.jpg" alt="Kerala Backwater Retreat" class="tc-pkg-img" />
+                        <button type="button" class="tc-wish-btn" aria-label="Save Kerala Backwater Retreat" data-pkg="kerala">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <span class="tc-price-pill">₹24,999</span>
+                    </div>
+                    <div class="tc-pkg-body">
+                        <h3 class="tc-pkg-title">Kerala Backwater Retreat</h3>
+                        <p class="tc-pkg-loc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Alleppey &amp; Munnar, India
+                        </p>
+                        <div class="tc-pkg-meta">
+                            <span>4 Days / 3 Nights</span>
+                            <span>Houseboat</span>
+                            <span>2+ Guests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a class="btn tc-btn-outline" asp-controller="TourPackages" asp-action="Index">
+                View All Packages
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ms-1">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Top Searches -->
+<section class="tc-section-alt py-5">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+            <div>
+                <span class="tc-page-eyebrow">Trending Now</span>
+                <h2 class="tc-section-title mb-1">Top Searches</h2>
+                <p class="tc-section-subtitle">Quickly jump to destinations travelers are booking this week</p>
+            </div>
+        </div>
+        <div class="tc-chips-wrap">
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Goa">Goa Beach Holidays</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Bali">Bali Honeymoon</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Manali">Manali &amp; Solang</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Dubai">Dubai Luxury Tour</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Kashmir">Kashmir Valley</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Swiss">Swiss Alps</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Kerala">Kerala Backwaters</a>
+            <a class="tc-search-chip" asp-controller="TourPackages" asp-action="Index" asp-route-destination="Maldives">Maldives Water Villas</a>
+        </div>
+    </div>
+</section>
+
+<!-- Deals & Offers -->
+<section class="py-5">
+    <div class="container">
+        <div class="mb-4">
+            <h2 class="tc-section-title mb-3">Deals &amp; Offers</h2>
+
+            <!-- Category Filter Tabs -->
+            <div class="tc-offer-tabs" role="tablist" aria-label="Offer Categories">
+                <button type="button" class="tc-offer-tab active" data-offer-filter="all">
+                    <span class="tc-offer-tab-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <line x1="9" y1="15" x2="15" y2="9"></line>
+                            <circle cx="9.5" cy="9.5" r="1"></circle>
+                            <circle cx="14.5" cy="14.5" r="1"></circle>
+                        </svg>
+                    </span>
+                    <span class="tc-offer-tab-label">All Offers</span>
+                </button>
+                <button type="button" class="tc-offer-tab" data-offer-filter="flight">
+                    <span class="tc-offer-tab-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+                        </svg>
+                    </span>
+                    <span class="tc-offer-tab-label">Flight</span>
+                </button>
+                <button type="button" class="tc-offer-tab" data-offer-filter="hotels">
+                    <span class="tc-offer-tab-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 21h18"></path>
+                            <path d="M5 21V7l8-4v18"></path>
+                            <path d="M19 21V11l-6-4"></path>
+                        </svg>
+                    </span>
+                    <span class="tc-offer-tab-label">Hotels</span>
+                </button>
+                <button type="button" class="tc-offer-tab" data-offer-filter="cab">
+                    <span class="tc-offer-tab-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+                            <circle cx="6.5" cy="16.5" r="2.5"></circle>
+                            <circle cx="16.5" cy="16.5" r="2.5"></circle>
+                        </svg>
+                    </span>
+                    <span class="tc-offer-tab-label">Cab</span>
+                </button>
+                <button type="button" class="tc-offer-tab" data-offer-filter="holidays">
+                    <span class="tc-offer-tab-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </span>
+                    <span class="tc-offer-tab-label">Holidays</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4" id="tcOffersGrid">
+            <div class="col-xl-3 col-md-6" data-offer-cat="cab">
+                <div class="tc-offer-card">
+                    <div class="tc-offer-img-wrap">
+                        <img src="~/images/pkg-dubai.jpg" alt="Cab Booking Service" class="tc-offer-img" loading="lazy" />
+                        <span class="tc-offer-badge">SAVE 15%</span>
+                    </div>
+                    <div class="tc-offer-body">
+                        <h3 class="tc-offer-title">Cab &amp; Airport Transfers</h3>
+                        <p class="tc-offer-desc">Reliable &amp; affordable private rides for airport pickups and city sightseeing tours.</p>
+                        <a class="tc-offer-more" asp-controller="TripInquiries" asp-action="Create">View More Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6" data-offer-cat="hotels">
+                <div class="tc-offer-card">
+                    <div class="tc-offer-img-wrap">
+                        <img src="~/images/pkg-bali.jpg" alt="Hotel Booking Service" class="tc-offer-img" loading="lazy" />
+                        <span class="tc-offer-badge">FLAT 20% OFF</span>
+                    </div>
+                    <div class="tc-offer-body">
+                        <h3 class="tc-offer-title">Luxury &amp; Budget Hotels</h3>
+                        <p class="tc-offer-desc">Your dream stay within budget — verified resorts, villas, and complimentary breakfast.</p>
+                        <a class="tc-offer-more" asp-controller="TripInquiries" asp-action="Create">View More Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6" data-offer-cat="holidays">
+                <div class="tc-offer-card">
+                    <div class="tc-offer-img-wrap">
+                        <img src="~/images/pkg-kerala.jpg" alt="Holiday Packages" class="tc-offer-img" loading="lazy" />
+                        <span class="tc-offer-badge">SAVE ₹5,000</span>
+                    </div>
+                    <div class="tc-offer-body">
+                        <h3 class="tc-offer-title">Curated Holidays</h3>
+                        <p class="tc-offer-desc">Discover Kerala, Bali, and Swiss Alps with all-inclusive family &amp; honeymoon plans.</p>
+                        <a class="tc-offer-more" asp-controller="TourPackages" asp-action="Index">View More Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6" data-offer-cat="flight">
+                <div class="tc-offer-card">
+                    <div class="tc-offer-img-wrap">
+                        <img src="~/images/pkg-swiss.jpg" alt="Flight Offers" class="tc-offer-img" loading="lazy" />
+                        <span class="tc-offer-badge">EARLY BIRD</span>
+                    </div>
+                    <div class="tc-offer-body">
+                        <h3 class="tc-offer-title">Flight Offers</h3>
+                        <p class="tc-offer-desc">Grab special fares on domestic and international round-trip flight bookings with TripCraft.</p>
+                        <a class="tc-offer-more" asp-controller="TripInquiries" asp-action="Create">View More Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Destinations -->
+<section class="tc-section-alt py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="tc-page-eyebrow">Explore The World</span>
+            <h2 class="tc-section-title">Popular Destinations</h2>
+            <p class="tc-section-subtitle">Most-loved places by our TripCraft community</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-sm-6">
+                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
+                    <img src="~/images/pkg-bali.jpg" alt="Bali" class="tc-dest-img" />
+                    <div class="tc-dest-overlay">
+                        <span class="tc-dest-count">12 Packages</span>
+                        <h4 class="tc-dest-name">Bali, Indonesia</h4>
+                        <span class="tc-dest-price">From ₹48,999</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
+                    <img src="~/images/pkg-swiss.jpg" alt="Switzerland" class="tc-dest-img" />
+                    <div class="tc-dest-overlay">
+                        <span class="tc-dest-count">8 Packages</span>
+                        <h4 class="tc-dest-name">Switzerland</h4>
+                        <span class="tc-dest-price">From ₹1,25,000</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
+                    <img src="~/images/pkg-dubai.jpg" alt="Dubai" class="tc-dest-img" />
+                    <div class="tc-dest-overlay">
+                        <span class="tc-dest-count">15 Packages</span>
+                        <h4 class="tc-dest-name">Dubai, UAE</h4>
+                        <span class="tc-dest-price">From ₹54,500</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
+                    <img src="~/images/pkg-kerala.jpg" alt="Kerala" class="tc-dest-img" />
+                    <div class="tc-dest-overlay">
+                        <span class="tc-dest-count">10 Packages</span>
+                        <h4 class="tc-dest-name">Kerala, India</h4>
+                        <span class="tc-dest-price">From ₹24,999</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Airlines -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="tc-page-eyebrow">Fly With Comfort</span>
+            <h2 class="tc-section-title">Popular Airlines</h2>
+            <p class="tc-section-subtitle">Seamless flight connections with our preferred airline partners</p>
+        </div>
+
+        <div class="row g-3 justify-content-center">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="tc-airline-card">
+                    <span class="tc-airline-code">AI</span>
+                    <span class="tc-airline-name">Air India</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="tc-airline-card">
+                    <span class="tc-airline-code">6E</span>
+                    <span class="tc-airline-name">IndiGo</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="tc-airline-card">
+                    <span class="tc-airline-code">EK</span>
+                    <span class="tc-airline-name">Emirates</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="tc-airline-card">
+                    <span class="tc-airline-code">QR</span>
+                    <span class="tc-airline-name">Qatar Airways</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="tc-airline-card">
+                    <span class="tc-airline-code">SQ</span>
+                    <span class="tc-airline-name">Singapore Air</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="tc-airline-card">
+                    <span class="tc-airline-code">EY</span>
+                    <span class="tc-airline-name">Etihad Airways</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Travel Blogs -->
+<section class="tc-section-alt py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="tc-page-eyebrow">Stories &amp; Guides</span>
+            <h2 class="tc-section-title">Travel Blogs</h2>
+            <p class="tc-section-subtitle">Tips, packing checklists, and destination guides from our travel experts</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <article class="tc-blog-card">
+                    <img src="~/images/pkg-bali.jpg" alt="Bali Travel Guide" class="tc-blog-img" />
+                    <div class="tc-blog-body">
+                        <span class="tc-blog-tag">Destination Guide</span>
+                        <h3 class="tc-blog-title">7 Must-Visit Hidden Beaches in Bali for 2026</h3>
+                        <p class="tc-blog-excerpt">Skip the crowds and discover crystal-clear coves, cliffside cafes, and sunset viewpoints.</p>
+                        <span class="tc-blog-meta">5 min read &bull; Travel Desk</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="tc-blog-card">
+                    <img src="~/images/pkg-swiss.jpg" alt="Swiss Rail Tips" class="tc-blog-img" />
+                    <div class="tc-blog-body">
+                        <span class="tc-blog-tag">Travel Tips</span>
+                        <h3 class="tc-blog-title">How to Plan a Budget-Friendly Swiss Alps Itinerary</h3>
+                        <p class="tc-blog-excerpt">Learn how the Swiss Travel Pass, scenic trains, and smart stay choices save up to 25%.</p>
+                        <span class="tc-blog-meta">6 min read &bull; Europe Team</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <article class="tc-blog-card">
+                    <img src="~/images/pkg-kerala.jpg" alt="Kerala Monsoon" class="tc-blog-img" />
+                    <div class="tc-blog-body">
+                        <span class="tc-blog-tag">India Specials</span>
+                        <h3 class="tc-blog-title">Best Time to Book a Kerala Houseboat Experience</h3>
+                        <p class="tc-blog-excerpt">Everything you need to know about Alleppey backwaters, local cuisine, and Munnar mist.</p>
+                        <span class="tc-blog-meta">4 min read &bull; India Experts</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="tc-page-eyebrow">Happy Travelers</span>
+            <h2 class="tc-section-title">What Our Travelers Say</h2>
+            <p class="tc-section-subtitle">Real experiences from families and explorers who traveled with TripCraft</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="tc-testimonial-card">
+                    <div class="tc-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="tc-testimonial-quote">
+                        "TripCraft planned our entire 6-day Bali trip smoothly. Airport pickup, Ubud villa, and sightseeing were all right on time!"
+                    </p>
+                    <div class="tc-testimonial-author">
+                        <span class="tc-avatar">AS</span>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Ananya Sharma</h6>
+                            <small class="text-muted">Bali Tropical Escape</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="tc-testimonial-card">
+                    <div class="tc-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="tc-testimonial-quote">
+                        "Transparent pricing and zero hidden charges. Our parents loved the Kerala houseboat and Munnar stay!"
+                    </p>
+                    <div class="tc-testimonial-author">
+                        <span class="tc-avatar">RV</span>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Rahul Verma</h6>
+                            <small class="text-muted">Kerala Backwater Retreat</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <div class="tc-testimonial-card">
+                    <div class="tc-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="tc-testimonial-quote">
+                        "Submitted an inquiry and got a customized Dubai itinerary within 2 hours. Best travel planning experience."
+                    </p>
+                    <div class="tc-testimonial-author">
+                        <span class="tc-avatar">PK</span>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Priya Kapoor</h6>
+                            <small class="text-muted">Dubai Skyline Luxury</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

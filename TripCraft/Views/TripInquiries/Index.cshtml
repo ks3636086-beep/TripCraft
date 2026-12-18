@@ -1,0 +1,80 @@
+@model IEnumerable<TripCraft.Models.TripInquiry>
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Trip Inquiries";
+    var isAdmin = ViewBag.UseAdminLayout == true;
+    if (isAdmin)
+    {
+        Layout = "_AdminLayout";
+    }
+}
+
+<section class="tc-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="tc-page-eyebrow">@(isAdmin ? "Admin Leads" : "Customer Requests")</span>
+        <h1 class="tc-page-title mb-1">Trip Inquiries</h1>
+        <p class="tc-page-subtitle mb-0">Track customer travel inquiries and preferred trip dates.</p>
+    </div>
+    <div class="d-flex gap-2">
+        @if (isAdmin)
+        {
+            <a class="btn tc-btn-primary" asp-controller="Admin" asp-action="Packages">Tour Packages</a>
+            <a class="btn tc-btn-outline" asp-controller="Admin" asp-action="Dashboard">Back to Dashboard</a>
+        }
+        else
+        {
+            <a class="btn tc-btn-primary" asp-action="Create">+ New Trip Inquiry</a>
+            <a class="btn tc-btn-outline" asp-controller="TourPackages" asp-action="Index">Tour Packages</a>
+        }
+    </div>
+</section>
+
+<div class="tc-table-card">
+    @if (Model == null || !Model.Any())
+    {
+        <div class="tc-empty-state text-center py-5 px-3">
+            <h4 class="mb-2">No trip inquiries yet</h4>
+            <p class="text-muted mb-4">Submit a new trip inquiry to start planning a journey.</p>
+            <a class="btn tc-btn-primary" asp-action="Create">New Trip Inquiry</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tc-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Package</th>
+                        <th>Travel Date</th>
+                        <th>Travelers</th>
+                        <th>Status</th>
+                        <th>Submitted At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold text-dark">@item.CustomerName</td>
+                            <td>@item.Phone</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Email) ? "-" : item.Email)</td>
+                            <td>
+                                <span class="tc-pkg-tag">@(item.TourPackage?.Title ?? "General Inquiry")</span>
+                            </td>
+                            <td>@(item.TravelDate?.ToString("dd-MMM-yyyy") ?? "-")</td>
+                            <td>@item.TravelersCount</td>
+                            <td>
+                                <span class="tc-badge tc-badge-active">@item.Status</span>
+                            </td>
+                            <td class="text-muted small">@item.CreatedAt.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

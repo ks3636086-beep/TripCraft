@@ -1,0 +1,175 @@
+@{
+    ViewData["Title"] = "About Us";
+    ViewData["FullWidth"] = true;
+}
+
+<!-- 1. Full-Width About Hero Banner -->
+<section class="tc-about-hero" style="background-image: url('@Url.Content("~/images/hero-travel.jpg")');">
+    <div class="tc-about-hero-overlay"></div>
+    <div class="container position-relative tc-about-hero-inner text-center">
+        <h1 class="tc-about-hero-title">About Us</h1>
+        <p class="tc-about-hero-sub mx-auto">
+            Crafting memorable, stress-free journeys with handpicked destinations, transparent pricing, and dedicated travel planners.
+        </p>
+        <div class="tc-breadcrumb mt-3">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span class="mx-2">&raquo;</span>
+            <span>About Us</span>
+        </div>
+    </div>
+</section>
+
+<!-- 2. About TripCraft Split Story + Photo Collage -->
+<section class="py-5 bg-white">
+    <div class="container py-lg-3">
+        <div class="row align-items-center gy-5">
+            <!-- Left Stats & Intro -->
+            <div class="col-lg-4">
+                <span class="tc-page-eyebrow">About TripCraft</span>
+                <h2 class="tc-about-heading">Your Dream Travel Partner</h2>
+                <p class="text-muted mb-4">
+                    From family holidays to luxury escapes, TripCraft turns your travel bucket list into seamless, unforgettable itineraries.
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <div class="tc-stat-box">
+                            <h3 class="tc-stat-num">10,000+</h3>
+                            <span class="tc-stat-label">Happy Travelers</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="tc-stat-box">
+                            <h3 class="tc-stat-num">94%</h3>
+                            <span class="tc-stat-label">Satisfaction Rating</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="tc-stat-box">
+                            <h3 class="tc-stat-num">50+</h3>
+                            <span class="tc-stat-label">Curated Destinations</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="tc-stat-box">
+                            <h3 class="tc-stat-num">7+</h3>
+                            <span class="tc-stat-label">Years in Service</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="btn tc-btn-primary" asp-controller="TourPackages" asp-action="Index">Explore Packages</a>
+            </div>
+
+            <!-- Center Photo Collage -->
+            <div class="col-lg-4">
+                <div class="tc-about-collage">
+                    <img src="~/images/pkg-bali.jpg" alt="Bali Coastal Escape" class="tc-collage-img tc-collage-top" loading="lazy" />
+                    <img src="~/images/pkg-kerala.jpg" alt="Kerala Backwaters" class="tc-collage-img tc-collage-mid" loading="lazy" />
+                    <img src="~/images/pkg-swiss.jpg" alt="Swiss Alps" class="tc-collage-img tc-collage-bot" loading="lazy" />
+                    <div class="tc-collage-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                        <span>Craft Your Perfect Journey</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Highlights -->
+            <div class="col-lg-4">
+                <h3 class="tc-about-subhead">Authentic Journeys, Where Every Detail Matters</h3>
+                <p class="text-muted mb-4">
+                    We partner directly with trusted resorts, airlines, and local guides so you enjoy comfort, safety, and local charm without hidden costs.
+                </p>
+                <ul class="list-unstyled tc-about-checklist mb-4">
+                    <li>Handpicked Resorts &amp; Scenic Stays</li>
+                    <li>100% Transparent Package Pricing</li>
+                    <li>24/7 On-Trip Travel Assistance</li>
+                    <li>Custom Family &amp; Honeymoon Plans</li>
+                </ul>
+                <p class="small text-muted mb-0">
+                    &bull; Trusted by 10,000+ explorers across India &amp; abroad<br />
+                    &bull; Rated 4.9/5 for seamless itinerary planning
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Full-Width Mid Banner -->
+<section class="tc-about-midbanner" style="background-image: url('@Url.Content("~/images/pkg-kerala.jpg")');">
+    <div class="tc-about-hero-overlay"></div>
+    <div class="container position-relative text-center text-white py-5">
+        <span class="tc-mid-eyebrow">Discover TripCraft</span>
+        <h2 class="tc-mid-title mt-2 mb-3">Endless destinations, effortless travel</h2>
+        <p class="tc-mid-sub mx-auto mb-4">
+            Whether it's a weekend retreat or a 10-day international tour, we handle flights, stays, and sightseeing from start to finish.
+        </p>
+        <a class="btn tc-btn-outline-light" asp-controller="TripInquiries" asp-action="Create">Plan Your Trip</a>
+    </div>
+</section>
+
+<!-- 4. Why TripCraft Section -->
+<section class="py-5">
+    <div class="container py-lg-3">
+        <div class="row align-items-center gy-5">
+            <!-- Left Visuals + Mini Cards -->
+            <div class="col-lg-6">
+                <div class="tc-why-visual">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <img src="~/images/pkg-dubai.jpg" alt="Dubai Skyline" class="tc-why-img" loading="lazy" />
+                        </div>
+                        <div class="col-6 pt-4">
+                            <img src="~/images/pkg-swiss.jpg" alt="Swiss Valley" class="tc-why-img" loading="lazy" />
+                        </div>
+                    </div>
+                    <div class="tc-why-float-card">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <h6 class="fw-bold mb-1">Serenity</h6>
+                                <p class="small text-muted mb-0">Stress-free itineraries tailored to your pace.</p>
+                            </div>
+                            <div class="col-6">
+                                <h6 class="fw-bold mb-1">Reliability</h6>
+                                <p class="small text-muted mb-0">Verified hotels and punctual local transfers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Feature List -->
+            <div class="col-lg-6">
+                <span class="tc-page-eyebrow">Why TripCraft</span>
+                <h2 class="tc-about-heading mb-4">Perfect Partner for Peaceful Vacations</h2>
+
+                <div class="tc-why-item">
+                    <div class="tc-why-icon">01</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Affordable &amp; Flexible Packages</h6>
+                        <p class="text-muted small mb-0">Smartly priced domestic and international packages designed for every budget.</p>
+                    </div>
+                </div>
+
+                <div class="tc-why-item">
+                    <div class="tc-why-icon">02</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Curated Nature &amp; City Escapes</h6>
+                        <p class="text-muted small mb-0">Handpicked beaches, mountains, heritage cities, and luxury resorts.</p>
+                    </div>
+                </div>
+
+                <div class="tc-why-item mb-0">
+                    <div class="tc-why-icon">03</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Friendly Travel Coordinators</h6>
+                        <p class="text-muted small mb-0">Quick inquiry responses and personal support from booking to return.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

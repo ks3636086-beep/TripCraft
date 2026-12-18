@@ -1,0 +1,56 @@
+@model TripCraft.Models.AdminUser
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Admin Login";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - TripCraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="tc-admin-login-bg">
+    <div class="col-11 col-sm-8 col-md-5 col-lg-4">
+        <div class="tc-admin-login-card">
+            <div class="text-center mb-4">
+                <img src="~/images/tripcraft-logo.png" alt="TripCraft" class="tc-brand-logo mx-auto mb-2" />
+                <span class="tc-admin-pill d-inline-block">ADMIN CONSOLE</span>
+                <p class="text-muted small mt-2 mb-0">Sign in to manage packages &amp; inquiries</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+            }
+
+            <form asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label tc-form-label"></label>
+                    <input asp-for="Username" class="form-control tc-form-control" placeholder="Enter username" />
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label tc-form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control tc-form-control" placeholder="Enter password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn tc-admin-accent-btn w-100 py-2">Sign In</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a asp-controller="Home" asp-action="Index" class="small text-muted text-decoration-none">&larr; Back to Website</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

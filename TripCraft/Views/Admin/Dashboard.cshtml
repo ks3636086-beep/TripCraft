@@ -1,0 +1,68 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section class="tc-admin-hero mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="tc-privacy-pill">Control Center</span>
+            <h1 class="tc-admin-hero-title mt-2 mb-1">Welcome back, @(ViewBag.AdminName ?? "Admin")</h1>
+            <p class="mb-0 opacity-75">Manage tour packages, review customer inquiries, and keep TripCraft up to date.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Admin" asp-action="CreatePackage" class="btn tc-admin-accent-btn">+ Add New Package</a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="tc-admin-stat-card">
+            <span class="tc-admin-stat-label">Total Tour Packages</span>
+            <h2 class="tc-admin-stat-val">@(ViewBag.TotalPackages ?? 0)</h2>
+            <a asp-controller="Admin" asp-action="Packages" class="tc-admin-stat-link">Manage Packages &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="tc-admin-stat-card">
+            <span class="tc-admin-stat-label">Active Packages</span>
+            <h2 class="tc-admin-stat-val text-success">@(ViewBag.ActivePackages ?? 0)</h2>
+            <a asp-controller="Admin" asp-action="Packages" class="tc-admin-stat-link">View Live List &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="tc-admin-stat-card">
+            <span class="tc-admin-stat-label">Customer Inquiries</span>
+            <h2 class="tc-admin-stat-val tc-text-primary">@(ViewBag.TotalInquiries ?? 0)</h2>
+            <a asp-controller="Admin" asp-action="Inquiries" class="tc-admin-stat-link">Review Leads &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Management Cards -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="tc-admin-panel-card h-100">
+            <span class="tc-page-eyebrow">Catalog</span>
+            <h4 class="fw-bold mb-2">Tour Packages</h4>
+            <p class="text-muted small mb-4">Add new destinations, update pricing, and control which packages appear on the TripCraft website.</p>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a asp-controller="Admin" asp-action="Packages" class="btn tc-btn-outline">View All Packages</a>
+                <a asp-controller="Admin" asp-action="CreatePackage" class="btn tc-btn-primary">+ Add Package</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="tc-admin-panel-card h-100">
+            <span class="tc-page-eyebrow">Leads &amp; Bookings</span>
+            <h4 class="fw-bold mb-2">Trip Inquiries</h4>
+            <p class="text-muted small mb-4">Check incoming customer trip requests, preferred travel dates, and guest counts to follow up fast.</p>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a asp-controller="Admin" asp-action="Inquiries" class="btn tc-btn-primary">Open Inquiries</a>
+            </div>
+        </div>
+    </div>
+</div>
