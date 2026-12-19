@@ -1,0 +1,94 @@
+﻿@model TripCraft.Models.TourPackage
+
+@{
+    ViewData["Title"] = "Edit Tour Package";
+    var isAdmin = ViewBag.UseAdminLayout == true;
+}
+
+<section class="tc-page-header mb-4">
+    <span class="tc-page-eyebrow">@(isAdmin ? "Admin Package Management" : "Package Management")</span>
+    <h1 class="tc-page-title mb-1">Edit Tour Package</h1>
+    <p class="tc-page-subtitle mb-0">Update destination package details, pricing, and visibility.</p>
+</section>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="tc-form-card">
+            <form asp-controller="Admin" asp-action="EditPackage" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Destination" class="form-label"></label>
+                    <input asp-for="Destination" class="form-control" />
+                    <span asp-validation-for="Destination" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Days" class="form-label"></label>
+                        <input asp-for="Days" type="number" class="form-control" />
+                        <span asp-validation-for="Days" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Nights" class="form-label"></label>
+                        <input asp-for="Nights" type="number" class="form-control" />
+                        <span asp-validation-for="Nights" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Image" class="form-label"></label>
+                    @if (!string.IsNullOrWhiteSpace(Model.Image))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.Image" alt="@Model.Title" class="img-thumbnail" style="width: 140px; height: 90px; object-fit: cover;" />
+                        </div>
+                    }
+                    <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" />
+                    <input asp-for="Image" class="form-control" placeholder="/images/packages/goa.jpg" />
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Includes" class="form-label"></label>
+                    <textarea asp-for="Includes" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Includes" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Excludes" class="form-label"></label>
+                    <textarea asp-for="Excludes" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Excludes" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Active (Show on website)</label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Update Package</button>
+                    <a asp-controller="Admin" asp-action="Packages" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

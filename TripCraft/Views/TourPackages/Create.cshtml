@@ -5,60 +5,128 @@
     var isAdmin = ViewBag.UseAdminLayout == true;
 }
 
-<section class="tc-page-header mb-4">
-    <span class="tc-page-eyebrow">@(isAdmin ? "Admin Package Management" : "Package Management")</span>
-    <h1 class="tc-page-title mb-1">Create Tour Package</h1>
-    <p class="tc-page-subtitle mb-0">Add a new destination package with pricing and duration details.</p>
+<section class="tc-admin-hero mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="tc-privacy-pill">@(isAdmin ? "Admin Package Studio" : "Package Management")</span>
+            <h1 class="tc-admin-hero-title mt-2 mb-1">Create Tour Package</h1>
+            <p class="mb-0 opacity-75">Fill in destination details, pricing, image, inclusions, and exclusions.</p>
+        </div>
+        <a asp-controller="@(isAdmin ? "Admin" : "TourPackages")"
+           asp-action="@(isAdmin ? "Packages" : "Index")"
+           class="btn tc-admin-site-btn">
+            &larr; Back to Packages
+        </a>
+    </div>
 </section>
 
 <div class="row justify-content-center">
-    <div class="col-lg-8">
-        <div class="tc-form-card">
-            <form asp-controller="@(isAdmin ? "Admin" : "TourPackages")" asp-action="@(isAdmin ? "CreatePackage" : "Create")" method="post">
+    <div class="col-lg-10">
+        <div class="tc-floating-form-card">
+            <form asp-controller="@(isAdmin ? "Admin" : "TourPackages")"
+                  asp-action="@(isAdmin ? "CreatePackage" : "Create")"
+                  method="post"
+                  enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label asp-for="Title" class="form-label tc-form-label"></label>
-                        <input asp-for="Title" class="form-control tc-form-control" placeholder="e.g. Bali Tropical Escape" />
-                        <span asp-validation-for="Title" class="text-danger small"></span>
+                        <div class="form-floating tc-floating-group">
+                            <input asp-for="Title" class="form-control tc-floating-input" placeholder="Package Title" />
+                            <label asp-for="Title">Package Title</label>
+                        </div>
+                        <span asp-validation-for="Title" class="text-danger small d-block mt-1"></span>
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="Destination" class="form-label tc-form-label"></label>
-                        <input asp-for="Destination" class="form-control tc-form-control" placeholder="e.g. Bali, Indonesia" />
-                        <span asp-validation-for="Destination" class="text-danger small"></span>
+                        <div class="form-floating tc-floating-group">
+                            <input asp-for="Destination" class="form-control tc-floating-input" placeholder="Destination" />
+                            <label asp-for="Destination">Destination (e.g. Goa, Manali, Bali)</label>
+                        </div>
+                        <span asp-validation-for="Destination" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating tc-floating-group">
+                            <input asp-for="Days" type="number" min="1" class="form-control tc-floating-input" placeholder="Days" />
+                            <label asp-for="Days">Days</label>
+                        </div>
+                        <span asp-validation-for="Days" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating tc-floating-group">
+                            <input asp-for="Nights" type="number" min="0" class="form-control tc-floating-input" placeholder="Nights" />
+                            <label asp-for="Nights">Nights</label>
+                        </div>
+                        <span asp-validation-for="Nights" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating tc-floating-group">
+                            <input asp-for="Price" type="number" step="0.01" class="form-control tc-floating-input" placeholder="Price" />
+                            <label asp-for="Price">Price (₹ per person)</label>
+                        </div>
+                        <span asp-validation-for="Price" class="text-danger small d-block mt-1"></span>
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="Days" class="form-label tc-form-label"></label>
-                        <input asp-for="Days" type="number" class="form-control tc-form-control" placeholder="e.g. 6" />
-                        <span asp-validation-for="Days" class="text-danger small"></span>
+                        <div class="form-floating tc-floating-group">
+                            <input asp-for="Image" class="form-control tc-floating-input" placeholder="Image URL or filename" />
+                            <label asp-for="Image">Package Image </label>
+                        </div>
+                        <span asp-validation-for="Image" class="text-danger small d-block mt-1"></span>
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="Price" class="form-label tc-form-label"></label>
-                        <input asp-for="Price" type="number" step="0.01" class="form-control tc-form-control" placeholder="e.g. 48999" />
-                        <span asp-validation-for="Price" class="text-danger small"></span>
+                        <div class="tc-switch-card py-2 px-3 h-100 d-flex flex-column justify-content-center">
+                            <label for="imageFile" class="small fw-semibold text-dark mb-1">Or Upload Package Image</label>
+                            <input type="file" id="imageFile" name="imageFile" accept="image/*" class="form-control form-control-sm" />
+                        </div>
                     </div>
 
                     <div class="col-12">
-                        <label asp-for="Description" class="form-label tc-form-label"></label>
-                        <textarea asp-for="Description" rows="4" class="form-control tc-form-control" placeholder="Highlights, inclusions, and itinerary overview..."></textarea>
-                        <span asp-validation-for="Description" class="text-danger small"></span>
+                        <div class="form-floating tc-floating-group">
+                            <textarea asp-for="Description" class="form-control tc-floating-input tc-floating-textarea" placeholder="Description"></textarea>
+                            <label asp-for="Description">Package Description &amp; Overview</label>
+                        </div>
+                        <span asp-validation-for="Description" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-floating tc-floating-group">
+                            <textarea asp-for="Includes" class="form-control tc-floating-input tc-floating-textarea" placeholder="Includes"></textarea>
+                            <label asp-for="Includes">Includes (e.g. Hotel, Breakfast, Sightseeing)</label>
+                        </div>
+                        <span asp-validation-for="Includes" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-floating tc-floating-group">
+                            <textarea asp-for="Excludes" class="form-control tc-floating-input tc-floating-textarea" placeholder="Excludes"></textarea>
+                            <label asp-for="Excludes">Excludes (e.g. Flights, Personal Expenses)</label>
+                        </div>
+                        <span asp-validation-for="Excludes" class="text-danger small d-block mt-1"></span>
                     </div>
 
                     <div class="col-12">
-                        <div class="form-check form-switch mt-1">
-                            <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-                            <label asp-for="IsActive" class="form-check-label fw-medium">Active Package (visible for inquiries)</label>
+                        <div class="tc-switch-card d-flex align-items-center justify-content-between">
+                            <div>
+                                <label asp-for="IsActive" class="fw-semibold text-dark mb-0 d-block">Active Package</label>
+                                <small class="text-muted">Enable this to show the package on the live website &amp; inquiry dropdown.</small>
+                            </div>
+                            <div class="form-check form-switch m-0">
+                                <input asp-for="IsActive" type="checkbox" class="form-check-input tc-switch-input" />
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
-                    <button type="submit" class="btn tc-btn-primary">Save Package</button>
-                    <a asp-controller="@(isAdmin ? "Admin" : "TourPackages")" asp-action="@(isAdmin ? "Packages" : "Index")" class="btn tc-btn-outline">Back to List</a>
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a asp-controller="@(isAdmin ? "Admin" : "TourPackages")"
+                       asp-action="@(isAdmin ? "Packages" : "Index")"
+                       class="btn tc-btn-outline">Cancel</a>
+                    <button type="submit" class="btn tc-admin-accent-btn px-4">Save Package</button>
                 </div>
             </form>
         </div>

@@ -3,8 +3,24 @@
 @{
     ViewData["Title"] = "Tour Packages";
     var isAdmin = ViewBag.UseAdminLayout == true;
-    string GetPackageImage(string destination, int id)
+    string GetPackageImage(string? dbImage, string destination, int id)
     {
+        if (!string.IsNullOrWhiteSpace(dbImage))
+        {
+            var trimmed = dbImage.Trim();
+            if (trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+                trimmed.StartsWith("/"))
+            {
+                return trimmed;
+            }
+            if (trimmed.StartsWith("~/"))
+            {
+                return Url.Content(trimmed);
+            }
+            return Url.Content("~/images/" + trimmed);
+        }
+
         var d = (destination ?? "").ToLowerInvariant();
         if (d.Contains("bali") || d.Contains("goa") || d.Contains("maldives")) return Url.Content("~/images/pkg-bali.jpg");
         if (d.Contains("swiss") || d.Contains("manali") || d.Contains("kashmir")) return Url.Content("~/images/pkg-swiss.jpg");
@@ -15,88 +31,204 @@
     }
 }
 
-<section class="tc-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-    <div>
-        <span class="tc-page-eyebrow">@(isAdmin ? "Admin Catalog" : "Curated Destinations")</span>
-        <h1 class="tc-page-title mb-1">Tour Packages</h1>
-        <p class="tc-page-subtitle mb-0">Explore available trips, transparent pricing, and itinerary details.</p>
-    </div>
-    <div class="d-flex gap-2">
-        @if (isAdmin)
-        {
-            <a class="btn tc-btn-primary" asp-controller="Admin" asp-action="CreatePackage">+ Add New Package</a>
-            <a class="btn tc-btn-outline" asp-controller="Admin" asp-action="Dashboard">Back to Dashboard</a>
-        }
-        else
-        {
-            <a class="btn tc-btn-primary" asp-action="Create">+ Add New Package</a>
-            <a class="btn tc-btn-outline" asp-controller="TripInquiries" asp-action="Create">Plan a Trip</a>
-        }
-    </div>
-</section>
-
-@if (!Model.Any())
+@if (isAdmin)
 {
-    <div class="tc-table-card">
-        <div class="tc-empty-state text-center py-5 px-3">
-            <h4 class="mb-2">No tour packages added yet</h4>
-            <p class="text-muted mb-4">Start by creating your first tour package to showcase on TripCraft.</p>
-            <a class="btn tc-btn-primary" asp-action="Create">Add First Package</a>
+    <!-- ADMIN PACKAGES VIEW -->
+    <section class="tc-admin-hero mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="tc-privacy-pill">Admin Catalog</span>
+                <h1 class="tc-admin-hero-title mt-2 mb-1">Manage Tour Packages</h1>
+                <p class="mb-0 opacity-75">
+                    Total: <strong>@Model.Count()</strong> &bull; Active: <strong>@Model.Count(p => p.IsActive)</strong>
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn tc-admin-accent-btn" asp-controller="Admin" asp-action="CreatePackage">+ Add New Package</a>
+                <a class="btn tc-admin-site-btn" asp-controller="Admin" asp-action="Dashboard">Back to Dashboard</a>
+            </div>
         </div>
-    </div>
+    </section>
+
+    @if (!Model.Any())
+    {
+        <div class="tc-table-card">
+            <div class="tc-empty-state text-center py-5 px-3">
+                <h4 class="mb-2">No tour packages added yet</h4>
+                <p class="text-muted mb-4">Create your first tour package to display it on the TripCraft website.</p>
+                <a class="btn tc-admin-accent-btn" asp-controller="Admin" asp-action="CreatePackage">+ Add First Package</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="tc-table-card">
+            <div class="table-responsive">
+                <table class="table tc-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Package</th>
+                            <th>Destination</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@GetPackageImage(item.Image, item.Destination, item.Id)"
+                                             alt="@item.Title"
+                                             class="tc-admin-pkg-thumb"
+                                             loading="lazy" />
+                                        <div>
+                                            <div class="fw-bold text-dark">@item.Title</div>
+                                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                                            {
+                                                <div class="small text-muted text-truncate" style="max-width: 240px;" title="@item.Description">
+                                                    @item.Description
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>@item.Destination</td>
+                                <td>@item.Days Days / @item.Nights Nights</td>
+                                <td class="fw-bold tc-text-primary">₹@item.Price.ToString("N0")</td>
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="tc-badge tc-badge-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="tc-badge tc-badge-inactive">Inactive</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-2">
+                                        <a class="btn btn-sm tc-btn-outline"
+                                           asp-controller="Admin"
+                                           asp-action="EditPackage"
+                                           asp-route-id="@item.Id">
+                                            Edit
+                                        </a>
+                                        <form asp-controller="Admin"
+                                              asp-action="DeletePackage"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Are you sure you want to delete @item.Title?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
 }
 else
 {
-    <div class="row g-4">
-        @foreach (var item in Model)
-        {
-            <div class="col-xl-4 col-md-6">
-                <div class="tc-pkg-card">
-                    <div class="tc-pkg-img-wrap">
-                        <img src="@GetPackageImage(item.Destination, item.Id)" alt="@item.Title" class="tc-pkg-img" loading="lazy" />
-                        <button type="button" class="tc-wish-btn" aria-label="Save @item.Title" data-pkg="pkg-@item.Id">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                        </button>
-                        <span class="tc-price-pill">₹@item.Price.ToString("N0")</span>
-                    </div>
+    <!-- WEBSITE TOUR PACKAGES VIEW -->
+    <section class="tc-pkg-banner mb-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="tc-privacy-pill">Curated Trips</span>
+                <h1 class="tc-privacy-title mt-2 mb-1">Explore Tour Packages</h1>
+                <p class="tc-privacy-subtitle mb-0">
+                    Handpicked holiday itineraries with transparent pricing, comfortable stays, and local experiences.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn tc-btn-white" asp-controller="TripInquiries" asp-action="Create">Plan Custom Trip</a>
+            </div>
+        </div>
+    </section>
 
-                    <div class="tc-pkg-body">
-                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                            <h3 class="tc-pkg-title mb-0">@item.Title</h3>
-                            @if (item.IsActive)
-                            {
-                                <span class="tc-badge tc-badge-active">Active</span>
-                            }
-                            else
-                            {
-                                <span class="tc-badge tc-badge-inactive">Inactive</span>
-                            }
+    @if (!Model.Any())
+    {
+        <div class="tc-table-card">
+            <div class="tc-empty-state text-center py-5 px-3">
+                <h4 class="mb-2">No tour packages available right now</h4>
+                <p class="text-muted mb-4">Send us a custom trip inquiry and our travel experts will craft an itinerary for you.</p>
+                <a class="btn tc-btn-primary" asp-controller="TripInquiries" asp-action="Create">Send Trip Inquiry</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-xl-4 col-md-6">
+                    <div class="tc-web-pkg-card">
+                        <div class="tc-web-pkg-img-wrap">
+                            <img src="@GetPackageImage(item.Image, item.Destination, item.Id)" alt="@item.Title" class="tc-web-pkg-img" loading="lazy" />
+                            <div class="tc-web-pkg-grad"></div>
+                            <button type="button" class="tc-wish-btn" aria-label="Save @item.Title" data-pkg="pkg-@item.Id">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                            <span class="tc-web-days-pill">@item.Days Days / @item.Nights Nights</span>
+                            <span class="tc-price-pill">₹@item.Price.ToString("N0") <small class="fw-normal text-muted">/ person</small></span>
                         </div>
 
-                        <p class="tc-pkg-loc mb-2">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            @item.Destination
-                        </p>
+                        <div class="tc-web-pkg-body">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h3 class="tc-web-pkg-title mb-0">@item.Title</h3>
+                                @if (item.IsActive)
+                                {
+                                    <span class="tc-badge tc-badge-active">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="tc-badge tc-badge-inactive">Closed</span>
+                                }
+                            </div>
 
-                        @if (!string.IsNullOrWhiteSpace(item.Description))
-                        {
-                            <p class="text-muted small mb-3">@item.Description</p>
-                        }
+                            <p class="tc-pkg-loc mb-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                @item.Destination
+                            </p>
 
-                        <div class="tc-pkg-meta align-items-center">
-                            <span>@item.Days Days / @(Math.Max(1, item.Days - 1)) Nights</span>
-                            <a class="btn btn-sm tc-btn-primary" asp-controller="TripInquiries" asp-action="Create" asp-route-tourPackageId="@item.Id">
-                                Inquire Now
-                            </a>
+                            <p class="tc-web-pkg-desc mb-2">
+                                @(string.IsNullOrWhiteSpace(item.Description)
+                                    ? "Includes curated stays, local transfers, and guided sightseeing."
+                                    : item.Description)
+                            </p>
+
+                            @if (!string.IsNullOrWhiteSpace(item.Includes))
+                            {
+                                <p class="small text-success fw-medium text-truncate mb-3" title="@item.Includes">
+                                    &#10003; Includes: @item.Includes
+                                </p>
+                            }
+
+                            <div class="tc-web-pkg-footer">
+                                <div class="tc-web-pkg-perks">
+                                    <span>&#10003; Verified Stays</span>
+                                </div>
+                                <a class="btn btn-sm tc-btn-primary" asp-controller="TripInquiries" asp-action="Create" asp-route-tourPackageId="@item.Id">
+                                    Inquire Now &rarr;
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        }
-    </div>
+            }
+        </div>
+    }
 }

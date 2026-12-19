@@ -8,10 +8,12 @@ namespace TripCraft.Controllers
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _env;
 
-        public AdminController(ApplicationDbContext context)
+        public AdminController(ApplicationDbContext context, IWebHostEnvironment env)
         {
             _context = context;
+            _env = env;
         }
 
         // GET: /Admin/Login
@@ -90,7 +92,7 @@ namespace TripCraft.Controllers
         // POST: /Admin/CreatePackage
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CreatePackage(TourPackage package)
+        public async Task<IActionResult> CreatePackage(TourPackage package, IFormFile? imageFile)
         {
             if (HttpContext.Session.GetString("AdminUser") == null)
             {
@@ -104,8 +106,97 @@ namespace TripCraft.Controllers
                 return View("~/Views/TourPackages/Create.cshtml", package);
             }
 
+            if (imageFile != null && imageFile.Length > 0)
+            {
+                package.Image = await SavePackageImageAsync(imageFile);
+            }
+
+            package.CreatedAt = DateTime.Now;
             _context.TourPackages.Add(package);
             await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Packages));
+        }
+
+        // GET: /Admin/EditPackage/5
+        [HttpGet]
+        public async Task<IActionResult> EditPackage(int id)
+        {
+            if (HttpContext.Session.GetString("AdminUser") == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            var package = await _context.TourPackages.FindAsync(id);
+            if (package == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.AdminName = HttpContext.Session.GetString("AdminUser");
+            ViewBag.UseAdminLayout = true;
+            return View("~/Views/TourPackages/Edit.cshtml", package);
+        }
+
+        // POST: /Admin/EditPackage/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditPackage(int id, TourPackage package, IFormFile? imageFile)
+        {
+            if (HttpContext.Session.GetString("AdminUser") == null)
+                return RedirectToAction("Login");
+
+            if (id != package.Id) return BadRequest();
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.AdminName = HttpContext.Session.GetString("AdminUser");
+                ViewBag.UseAdminLayout = true;
+                return View("~/Views/TourPackages/Edit.cshtml", package);
+            }
+
+            var existing = await _context.TourPackages.FindAsync(id);
+            if (existing == null) return NotFound();
+
+            if (imageFile != null && imageFile.Length > 0)
+            {
+                existing.Image = await SavePackageImageAsync(imageFile);
+            }
+            else if (!string.IsNullOrWhiteSpace(package.Image))
+            {
+                existing.Image = package.Image;
+            }
+
+            existing.Title = package.Title;
+            existing.Destination = package.Destination;
+            existing.Days = package.Days;
+            existing.Nights = package.Nights;
+            existing.Price = package.Price;
+            existing.Description = package.Description;
+            existing.Includes = package.Includes;
+            existing.Excludes = package.Excludes;
+            existing.IsActive = package.IsActive;
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Packages));
+        }
+
+        // POST: /Admin/DeletePackage/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePackage(int id)
+        {
+            if (HttpContext.Session.GetString("AdminUser") == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            var package = await _context.TourPackages.FindAsync(id);
+            if (package != null)
+            {
+                _context.TourPackages.Remove(package);
+                await _context.SaveChangesAsync();
+            }
+
             return RedirectToAction(nameof(Packages));
         }
 
@@ -132,6 +223,27 @@ namespace TripCraft.Controllers
         {
             HttpContext.Session.Clear();
             return RedirectToAction("Login");
+        }
+
+        private async Task<string> SavePackageImageAsync(IFormFile imageFile)
+        {
+            var ext = Path.GetExtension(imageFile.FileName).ToLowerInvariant();
+            var allowed = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+            if (!allowed.Contains(ext))
+            {
+                throw new InvalidOperationException("Only JPG, JPEG, PNG, and WEBP images are allowed.");
+            }
+
+            var folderPath = Path.Combine(_env.WebRootPath, "images", "packages");
+            Directory.CreateDirectory(folderPath);
+
+            var fileName = $"{Guid.NewGuid()}{ext}";
+            var fullPath = Path.Combine(folderPath, fileName);
+
+            await using var stream = new FileStream(fullPath, FileMode.Create);
+            await imageFile.CopyToAsync(stream);
+
+            return $"/images/packages/{fileName}";
         }
     }
 }

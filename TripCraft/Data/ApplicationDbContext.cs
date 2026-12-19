@@ -12,4 +12,18 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<TourPackage> TourPackages => Set<TourPackage>();
     public DbSet<TripInquiry> TripInquiries => Set<TripInquiry>();
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<TourPackage>(entity =>
+        {
+            entity.Property(p => p.Price)
+                  .HasColumnType("decimal(10,2)");
+
+            entity.Property(p => p.CreatedAt)
+                  .HasDefaultValueSql("GETDATE()");
+        });
+    }
+
 }

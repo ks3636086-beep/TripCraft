@@ -16,7 +16,11 @@ public class TourPackagesController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var packages = await _context.TourPackages.ToListAsync();
+        var packages = await _context.TourPackages
+    .Where(p => p.IsActive)
+    .OrderByDescending(p => p.CreatedAt)
+    .ToListAsync();
+
         return View(packages);
     }
 
