@@ -1,4 +1,5 @@
 @{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 <!DOCTYPE html>
@@ -35,6 +36,12 @@
                                 <a class="nav-link tc-admin-nav-link @(currentAction == "Dashboard" ? "active" : "")"
                                    asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link tc-admin-nav-link @(currentAction == "Offers" ? "active" : "")"
+                                   asp-controller="Offers" asp-action="Index">Offers</a>
+                            </li>
+
                             <li class="nav-item">
                                 <a class="nav-link tc-admin-nav-link @(currentAction == "Packages" ? "active" : "")"
                                    asp-controller="Admin" asp-action="Packages">Tour Packages</a>

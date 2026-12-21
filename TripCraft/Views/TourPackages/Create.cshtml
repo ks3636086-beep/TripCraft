@@ -85,7 +85,17 @@
                         </div>
                     </div>
 
-                    <div class="col-12">
+                   <div class="mb-6">
+                        <select asp-for="TripType" class="form-select">
+                            <option value="">Select Trip Type</option>
+                            <option value="Beach">Beach & Island</option>
+                            <option value="Mountain">Mountain & Adventure</option>
+                            <option value="Family">Family Holiday</option>
+                            <option value="Luxury">Luxury Escape</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
                         <div class="form-floating tc-floating-group">
                             <textarea asp-for="Description" class="form-control tc-floating-input tc-floating-textarea" placeholder="Description"></textarea>
                             <label asp-for="Description">Package Description &amp; Overview</label>

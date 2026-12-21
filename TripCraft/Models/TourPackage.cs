@@ -12,6 +12,7 @@ namespace TripCraft.Models
 
         [Required, StringLength(150)]
         public string Destination { get; set; } = string.Empty;
+        public string TripType { get; set; } = string.Empty;
 
         public int Days { get; set; }
         public int Nights { get; set; }

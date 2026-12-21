@@ -138,126 +138,44 @@
             <p class="tc-section-subtitle">Handpicked travel experiences crafted for you</p>
         </div>
 
+        @model IEnumerable<TourPackage>
+
         <div class="row g-4">
-            <!-- Card 1 -->
-            <div class="col-xl-3 col-md-6">
-                <div class="tc-pkg-card">
-                    <div class="tc-pkg-img-wrap">
-                        <img src="~/images/pkg-bali.jpg" alt="Bali Tropical Escape" class="tc-pkg-img" />
-                        <button type="button" class="tc-wish-btn" aria-label="Save Bali Tropical Escape" data-pkg="bali">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                        </button>
-                        <span class="tc-price-pill">₹48,999</span>
-                    </div>
-                    <div class="tc-pkg-body">
-                        <h3 class="tc-pkg-title">Bali Tropical Escape</h3>
-                        <p class="tc-pkg-loc">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            Ubud &amp; Seminyak, Bali
-                        </p>
-                        <div class="tc-pkg-meta">
-                            <span>6 Days / 5 Nights</span>
-                            <span>4★ Resort</span>
-                            <span>2+ Guests</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @foreach (var pkg in Model.Take(4))
+            {
+                var imgUrl = string.IsNullOrWhiteSpace(pkg.Image)
+                    ? Url.Content("~/images/pkg-bali.jpg")
+                    : (pkg.Image.StartsWith("http") || pkg.Image.StartsWith("/") ? pkg.Image : Url.Content($"~/{pkg.Image}"));
 
-            <!-- Card 2 -->
-            <div class="col-xl-3 col-md-6">
-                <div class="tc-pkg-card">
-                    <div class="tc-pkg-img-wrap">
-                        <img src="~/images/pkg-swiss.jpg" alt="Swiss Alps Panorama" class="tc-pkg-img" />
-                        <button type="button" class="tc-wish-btn" aria-label="Save Swiss Alps Panorama" data-pkg="swiss">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                        </button>
-                        <span class="tc-price-pill">₹1,25,000</span>
-                    </div>
-                    <div class="tc-pkg-body">
-                        <h3 class="tc-pkg-title">Swiss Alps Panorama</h3>
-                        <p class="tc-pkg-loc">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            Interlaken &amp; Lucerne
-                        </p>
-                        <div class="tc-pkg-meta">
-                            <span>8 Days / 7 Nights</span>
-                            <span>Swiss Pass</span>
-                            <span>4+ Guests</span>
+                <div class="col-xl-3 col-md-6">
+                    <div class="tc-pkg-card">
+                        <div class="tc-pkg-img-wrap">
+                            <img src="@imgUrl" alt="@pkg.Title" class="tc-pkg-img" />
+                            <button type="button" class="tc-wish-btn" aria-label="Save @pkg.Title" data-pkg="@pkg.Id">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                            <span class="tc-price-pill">₹@pkg.Price.ToString("N0")</span>
+                        </div>
+                        <div class="tc-pkg-body">
+                            <h3 class="tc-pkg-title">@pkg.Title</h3>
+                            <p class="tc-pkg-loc">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                @pkg.Destination
+                            </p>
+                            <div class="tc-pkg-meta">
+                                <span>@pkg.Days Days / @pkg.Nights Nights</span>
+                                <span>@(string.IsNullOrWhiteSpace(pkg.TripType) ? "Tour" : pkg.TripType)</span>
+                                <span>2+ Guests</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="col-xl-3 col-md-6">
-                <div class="tc-pkg-card">
-                    <div class="tc-pkg-img-wrap">
-                        <img src="~/images/pkg-dubai.jpg" alt="Dubai Skyline Luxury" class="tc-pkg-img" />
-                        <button type="button" class="tc-wish-btn" aria-label="Save Dubai Skyline Luxury" data-pkg="dubai">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                        </button>
-                        <span class="tc-price-pill">₹54,500</span>
-                    </div>
-                    <div class="tc-pkg-body">
-                        <h3 class="tc-pkg-title">Dubai Skyline Luxury</h3>
-                        <p class="tc-pkg-loc">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            Marina &amp; Downtown, Dubai
-                        </p>
-                        <div class="tc-pkg-meta">
-                            <span>5 Days / 4 Nights</span>
-                            <span>Desert Safari</span>
-                            <span>2+ Guests</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="col-xl-3 col-md-6">
-                <div class="tc-pkg-card">
-                    <div class="tc-pkg-img-wrap">
-                        <img src="~/images/pkg-kerala.jpg" alt="Kerala Backwater Retreat" class="tc-pkg-img" />
-                        <button type="button" class="tc-wish-btn" aria-label="Save Kerala Backwater Retreat" data-pkg="kerala">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                        </button>
-                        <span class="tc-price-pill">₹24,999</span>
-                    </div>
-                    <div class="tc-pkg-body">
-                        <h3 class="tc-pkg-title">Kerala Backwater Retreat</h3>
-                        <p class="tc-pkg-loc">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            Alleppey &amp; Munnar, India
-                        </p>
-                        <div class="tc-pkg-meta">
-                            <span>4 Days / 3 Nights</span>
-                            <span>Houseboat</span>
-                            <span>2+ Guests</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            }
         </div>
 
         <div class="text-center mt-5">
@@ -353,62 +271,35 @@
             </div>
         </div>
 
+        @{
+            var offers = ViewBag.Offers as IEnumerable<Offer> ?? Enumerable.Empty<Offer>();
+        }
+
         <div class="row g-4" id="tcOffersGrid">
-            <div class="col-xl-3 col-md-6" data-offer-cat="cab">
-                <div class="tc-offer-card">
-                    <div class="tc-offer-img-wrap">
-                        <img src="~/images/pkg-dubai.jpg" alt="Cab Booking Service" class="tc-offer-img" loading="lazy" />
-                        <span class="tc-offer-badge">SAVE 15%</span>
-                    </div>
-                    <div class="tc-offer-body">
-                        <h3 class="tc-offer-title">Cab &amp; Airport Transfers</h3>
-                        <p class="tc-offer-desc">Reliable &amp; affordable private rides for airport pickups and city sightseeing tours.</p>
-                        <a class="tc-offer-more" asp-controller="TripInquiries" asp-action="Create">View More Details</a>
-                    </div>
-                </div>
-            </div>
+            @foreach (var offer in offers)
+            {
+                var cat = (offer.Category ?? "holidays").Trim().ToLowerInvariant();
+                var offerImg = string.IsNullOrWhiteSpace(offer.Image)
+                    ? Url.Content("~/images/pkg-dubai.jpg")
+                    : (offer.Image.StartsWith("http") || offer.Image.StartsWith("/") ? offer.Image : Url.Content($"~/{offer.Image}"));
+                var linkUrl = string.IsNullOrWhiteSpace(offer.LinkUrl)
+                    ? Url.Action("Create", "TripInquiries")
+                    : offer.LinkUrl;
 
-            <div class="col-xl-3 col-md-6" data-offer-cat="hotels">
-                <div class="tc-offer-card">
-                    <div class="tc-offer-img-wrap">
-                        <img src="~/images/pkg-bali.jpg" alt="Hotel Booking Service" class="tc-offer-img" loading="lazy" />
-                        <span class="tc-offer-badge">FLAT 20% OFF</span>
-                    </div>
-                    <div class="tc-offer-body">
-                        <h3 class="tc-offer-title">Luxury &amp; Budget Hotels</h3>
-                        <p class="tc-offer-desc">Your dream stay within budget — verified resorts, villas, and complimentary breakfast.</p>
-                        <a class="tc-offer-more" asp-controller="TripInquiries" asp-action="Create">View More Details</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6" data-offer-cat="holidays">
-                <div class="tc-offer-card">
-                    <div class="tc-offer-img-wrap">
-                        <img src="~/images/pkg-kerala.jpg" alt="Holiday Packages" class="tc-offer-img" loading="lazy" />
-                        <span class="tc-offer-badge">SAVE ₹5,000</span>
-                    </div>
-                    <div class="tc-offer-body">
-                        <h3 class="tc-offer-title">Curated Holidays</h3>
-                        <p class="tc-offer-desc">Discover Kerala, Bali, and Swiss Alps with all-inclusive family &amp; honeymoon plans.</p>
-                        <a class="tc-offer-more" asp-controller="TourPackages" asp-action="Index">View More Details</a>
+                <div class="col-xl-3 col-md-6" data-offer-cat="@cat">
+                    <div class="tc-offer-card">
+                        <div class="tc-offer-img-wrap">
+                            <img src="@offerImg" alt="@offer.Title" class="tc-offer-img" loading="lazy" />
+                            <span class="tc-offer-badge">@offer.BadgeText</span>
+                        </div>
+                        <div class="tc-offer-body">
+                            <h3 class="tc-offer-title">@offer.Title</h3>
+                            <p class="tc-offer-desc">@offer.Description</p>
+                            <a class="tc-offer-more" href="@linkUrl">View More Details</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-xl-3 col-md-6" data-offer-cat="flight">
-                <div class="tc-offer-card">
-                    <div class="tc-offer-img-wrap">
-                        <img src="~/images/pkg-swiss.jpg" alt="Flight Offers" class="tc-offer-img" loading="lazy" />
-                        <span class="tc-offer-badge">EARLY BIRD</span>
-                    </div>
-                    <div class="tc-offer-body">
-                        <h3 class="tc-offer-title">Flight Offers</h3>
-                        <p class="tc-offer-desc">Grab special fares on domestic and international round-trip flight bookings with TripCraft.</p>
-                        <a class="tc-offer-more" asp-controller="TripInquiries" asp-action="Create">View More Details</a>
-                    </div>
-                </div>
-            </div>
+            }
         </div>
     </div>
 </section>

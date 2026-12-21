@@ -1,14 +1,35 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using TripCraft.Models;
+using TripCraft.Data;
+
 
 namespace TripCraft.Controllers
 {
+
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ApplicationDbContext _context;
+
+        public HomeController(ApplicationDbContext context)
         {
-            return View();
+            _context = context;
+        }
+        public async Task<IActionResult> Index()
+        {
+            var packages = await _context.TourPackages
+                .Where(p => p.IsActive)
+                .OrderByDescending(p => p.CreatedAt)
+                .Take(4)
+                .ToListAsync();
+
+            ViewBag.Offers = await _context.Offers
+        .Where(o => o.IsActive)
+        .OrderByDescending(o => o.CreatedAt)
+        .ToListAsync();
+
+            return View(packages);
         }
 
         public IActionResult About()
