@@ -29,6 +29,12 @@ namespace TripCraft.Controllers
         .OrderByDescending(o => o.CreatedAt)
         .ToListAsync();
 
+            ViewBag.PopularDestinations = await _context.Destinations
+                .Where(d => d.IsActive)
+                .OrderBy(d => d.DisplayOrder)
+                .ThenByDescending(d => d.Id)
+                .ToListAsync();
+
             return View(packages);
         }
 

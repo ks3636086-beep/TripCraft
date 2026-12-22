@@ -15,15 +15,6 @@ public class TripInquiriesController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index()
-    {
-        var inquiries = await _context.TripInquiries
-            .Include(t => t.TourPackage)
-            .OrderByDescending(t => t.CreatedAt)
-            .ToListAsync();
-        return View(inquiries);
-    }
-
     public async Task<IActionResult> Create(int? tourPackageId)
     {
         var packages = await _context.TourPackages

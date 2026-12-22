@@ -304,6 +304,10 @@
     </div>
 </section>
 
+@{
+    var destinations = ViewBag.PopularDestinations as List<TripCraft.Models.Destination> ?? new();
+}
+
 <!-- Popular Destinations -->
 <section class="tc-section-alt py-5">
     <div class="container">
@@ -314,46 +318,25 @@
         </div>
 
         <div class="row g-4">
-            <div class="col-lg-3 col-sm-6">
-                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
-                    <img src="~/images/pkg-bali.jpg" alt="Bali" class="tc-dest-img" />
-                    <div class="tc-dest-overlay">
-                        <span class="tc-dest-count">12 Packages</span>
-                        <h4 class="tc-dest-name">Bali, Indonesia</h4>
-                        <span class="tc-dest-price">From ₹48,999</span>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-3 col-sm-6">
-                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
-                    <img src="~/images/pkg-swiss.jpg" alt="Switzerland" class="tc-dest-img" />
-                    <div class="tc-dest-overlay">
-                        <span class="tc-dest-count">8 Packages</span>
-                        <h4 class="tc-dest-name">Switzerland</h4>
-                        <span class="tc-dest-price">From ₹1,25,000</span>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-3 col-sm-6">
-                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
-                    <img src="~/images/pkg-dubai.jpg" alt="Dubai" class="tc-dest-img" />
-                    <div class="tc-dest-overlay">
-                        <span class="tc-dest-count">15 Packages</span>
-                        <h4 class="tc-dest-name">Dubai, UAE</h4>
-                        <span class="tc-dest-price">From ₹54,500</span>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-3 col-sm-6">
-                <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
-                    <img src="~/images/pkg-kerala.jpg" alt="Kerala" class="tc-dest-img" />
-                    <div class="tc-dest-overlay">
-                        <span class="tc-dest-count">10 Packages</span>
-                        <h4 class="tc-dest-name">Kerala, India</h4>
-                        <span class="tc-dest-price">From ₹24,999</span>
-                    </div>
-                </a>
-            </div>
+            @foreach (var d in destinations)
+            {
+                <div class="col-lg-3 col-sm-6">
+                    <a class="tc-dest-card" asp-controller="TourPackages" asp-action="Index">
+                        <img src="@(string.IsNullOrEmpty(d.ImageUrl) ? "/images/placeholder.jpg" : d.ImageUrl)" alt="@d.Name" class="tc-dest-img" />
+                        <div class="tc-dest-overlay">
+                            @if (!string.IsNullOrEmpty(d.Location))
+                            {
+                                <span class="tc-dest-count">@d.Location</span>
+                            }
+                            <h4 class="tc-dest-name">@d.Name</h4>
+                            @if (d.StartingPrice.HasValue)
+                            {
+                                <span class="tc-dest-price">From ₹@d.StartingPrice.Value.ToString("N0")</span>
+                            }
+                        </div>
+                    </a>
+                </div>
+            }
         </div>
     </div>
 </section>
@@ -420,7 +403,9 @@
         <div class="row g-4">
             <div class="col-lg-4 col-md-6">
                 <article class="tc-blog-card">
-                    <img src="~/images/pkg-bali.jpg" alt="Bali Travel Guide" class="tc-blog-img" />
+                    <video class="tc-blog-img" autoplay muted loop playsinline controls>
+                        <source src="/videos/bali-video.mp4" type="video/mp4" />
+                    </video>
                     <div class="tc-blog-body">
                         <span class="tc-blog-tag">Destination Guide</span>
                         <h3 class="tc-blog-title">7 Must-Visit Hidden Beaches in Bali for 2026</h3>
@@ -432,7 +417,9 @@
 
             <div class="col-lg-4 col-md-6">
                 <article class="tc-blog-card">
-                    <img src="~/images/pkg-swiss.jpg" alt="Swiss Rail Tips" class="tc-blog-img" />
+                    <video class="tc-blog-img" autoplay muted loop playsinline controls>
+                        <source src="/videos/Itinerary.mp4" type="video/mp4" />
+                    </video>
                     <div class="tc-blog-body">
                         <span class="tc-blog-tag">Travel Tips</span>
                         <h3 class="tc-blog-title">How to Plan a Budget-Friendly Swiss Alps Itinerary</h3>
@@ -444,7 +431,9 @@
 
             <div class="col-lg-4 col-md-12">
                 <article class="tc-blog-card">
-                    <img src="~/images/pkg-kerala.jpg" alt="Kerala Monsoon" class="tc-blog-img" />
+                    <video class="tc-blog-img" autoplay muted loop playsinline controls>
+                        <source src="/videos/Kerala.mp4" type="video/mp4" />
+                    </video>
                     <div class="tc-blog-body">
                         <span class="tc-blog-tag">India Specials</span>
                         <h3 class="tc-blog-title">Best Time to Book a Kerala Houseboat Experience</h3>

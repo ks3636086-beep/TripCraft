@@ -50,6 +50,11 @@
                                 <a class="nav-link tc-admin-nav-link @(currentAction == "CreatePackage" ? "active" : "")"
                                    asp-controller="Admin" asp-action="CreatePackage">+ Add Package</a>
                             </li>
+ 
+                            <li class="nav-item">
+                                <a asp-controller="Destinations" asp-action="Index" class="nav-link tc-admin-nav-link">Destinations</a>
+                            </li>
+
                             @* <li class="nav-item">
                                 <a class="nav-link tc-admin-nav-link @(currentAction == "Inquiries" ? "active" : "")"
                                    asp-controller="Admin" asp-action="Inquiries">Trip Inquiries</a>

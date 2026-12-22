@@ -12,7 +12,7 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<TourPackage> TourPackages => Set<TourPackage>();
     public DbSet<TripInquiry> TripInquiries => Set<TripInquiry>();
-
+    public DbSet<Destination> Destinations { get; set; }
     public DbSet<Offer> Offers { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
