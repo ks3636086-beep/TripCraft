@@ -1,0 +1,52 @@
+﻿@model TripCraft.Models.WeatherViewModel
+@{
+    ViewData["Title"] = "Weather Information";
+}
+
+<section class="container py-5">
+    <h2 class="mb-4">Destination Weather</h2>
+
+    <form method="get" asp-action="Index" class="row g-2 mb-4">
+        <div class="col-md-8">
+            <input type="text" name="destination" value="@Model.Destination" class="form-control" placeholder="Enter destination (e.g. Goa, Manali)" required />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Check Weather</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-warning">@Model.ErrorMessage</div>
+    }
+    else if (Model.TemperatureC.HasValue)
+    {
+        <h4 class="mb-3">@Model.ResolvedName</h4>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <strong>Temperature</strong>
+                    <div>@Model.TemperatureC °C</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <strong>Condition</strong>
+                    <div>@Model.Condition</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <strong>Humidity</strong>
+                    <div>@Model.Humidity%</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <strong>Wind Speed</strong>
+                    <div>@Model.WindSpeedKmh km/h</div>
+                </div>
+            </div>
+        </div>
+    }
+</section>

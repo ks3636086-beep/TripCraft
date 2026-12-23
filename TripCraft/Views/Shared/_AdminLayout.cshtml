@@ -1,6 +1,7 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var isRequestsPage = currentController == "CustomPlan" && currentAction == "AdminRequests";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -15,83 +16,72 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="tc-body tc-admin-body">
-    <!-- Floating Sticky Admin Navbar -->
-    <header class="tc-header-sticky">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg tc-admin-navbar">
-                <div class="container-fluid px-2 px-lg-3">
-                    <a class="navbar-brand tc-brand gap-2" asp-controller="Admin" asp-action="Dashboard">
-                        <img src="~/images/tripcraft-logo.png" alt="TripCraft" class="tc-admin-logo" />
-                        <span class="tc-admin-pill">ADMIN</span>
-                    </a>
-
-                    <button class="navbar-toggler tc-admin-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar"
-                            aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="collapse navbar-collapse" id="adminNavbar">
-                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 tc-nav-links">
-                            <li class="nav-item">
-                                <a class="nav-link tc-admin-nav-link @(currentAction == "Dashboard" ? "active" : "")"
-                                   asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link tc-admin-nav-link @(currentAction == "Offers" ? "active" : "")"
-                                   asp-controller="Offers" asp-action="Index">Offers</a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link tc-admin-nav-link @(currentAction == "Packages" ? "active" : "")"
-                                   asp-controller="Admin" asp-action="Packages">Tour Packages</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link tc-admin-nav-link @(currentAction == "CreatePackage" ? "active" : "")"
-                                   asp-controller="Admin" asp-action="CreatePackage">+ Add Package</a>
-                            </li>
- 
-                            <li class="nav-item">
-                                <a asp-controller="Destinations" asp-action="Index" class="nav-link tc-admin-nav-link">Destinations</a>
-                            </li>
-
-                            @* <li class="nav-item">
-                                <a class="nav-link tc-admin-nav-link @(currentAction == "Inquiries" ? "active" : "")"
-                                   asp-controller="Admin" asp-action="Inquiries">Trip Inquiries</a>
-                            </li> *@
-                        </ul>
-
-                        <div class="d-flex flex-wrap align-items-center gap-2 tc-admin-actions">
-                            <span class="tc-admin-user">Hi, <strong>@(ViewBag.AdminName ?? "Admin")</strong></span>
-                            <a class="btn btn-sm tc-admin-site-btn" asp-controller="Home" asp-action="Index" target="_blank">
-                                View Website &#8599;
-                            </a>
-                            <a class="btn btn-sm tc-admin-logout-btn" asp-controller="Admin" asp-action="Logout">
-                                Logout
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </nav>
+    <div class="tc-admin-backdrop" id="adminBackdrop"></div>
+    <aside class="tc-admin-sidebar" id="adminSidebar">
+        <div class="tc-admin-sidebar-brand">
+            <a asp-controller="Admin" asp-action="Dashboard" class="tc-admin-logo-link">
+                <img src="~/images/tripcraft-logo.png" alt="TripCraft" class="tc-admin-logo" />
+            </a>
+            
         </div>
-    </header>
 
-    <div class="container tc-main-container">
-        <main role="main" class="py-4 py-lg-5">
+        <div class="tc-admin-menu-label">Workspace</div>
+        <nav class="tc-admin-menu" aria-label="Admin navigation">
+            <a class="tc-admin-menu-item @(currentController == "Admin" && currentAction == "Dashboard" ? "active" : "")" asp-controller="Admin" asp-action="Dashboard">
+                <span class="tc-admin-menu-icon">⌂</span><span>Dashboard</span>
+            </a>
+            <a class="tc-admin-menu-item @(currentController == "Admin" && currentAction == "Packages" ? "active" : "")" asp-controller="Admin" asp-action="Packages">
+                <span class="tc-admin-menu-icon">▣</span><span>Tour Packages</span>
+            </a>
+            <a class="tc-admin-menu-item @(currentController == "Admin" && currentAction == "CreatePackage" ? "active" : "")" asp-controller="Admin" asp-action="CreatePackage">
+                <span class="tc-admin-menu-icon">＋</span><span>Add Package</span>
+            </a>
+            <a class="tc-admin-menu-item @(currentController == "Offers" ? "active" : "")" asp-controller="Offers" asp-action="Index">
+                <span class="tc-admin-menu-icon">◇</span><span>Offers</span>
+            </a>
+            <a class="tc-admin-menu-item @(currentController == "Destinations" ? "active" : "")" asp-controller="Destinations" asp-action="Index">
+                <span class="tc-admin-menu-icon">◎</span><span>Destinations</span>
+            </a>
+            <a class="tc-admin-menu-item @(isRequestsPage ? "active" : "")" asp-controller="CustomPlan" asp-action="AdminRequests">
+                <span class="tc-admin-menu-icon">✉</span><span>Custom Requests</span>
+            </a>
+        </nav>
+
+        <div class="tc-admin-sidebar-bottom">
+            <a class="tc-admin-menu-item" asp-controller="Home" asp-action="Index" target="_blank">
+                <span class="tc-admin-menu-icon">↗</span><span>View Website</span>
+            </a>
+            <a class="tc-admin-logout-link" asp-controller="Admin" asp-action="Logout"><span>⇥</span> Sign out</a>
+        </div>
+    </aside>
+
+    <div class="tc-admin-main d-flex flex-column">
+        <header class="tc-admin-topbar">
+            <button type="button" class="tc-admin-mobile-toggle" id="adminMenuToggle" aria-controls="adminSidebar" aria-expanded="false" aria-label="Open admin menu">☰</button>
+            <div class="tc-admin-breadcrumb"><span>Admin Console</span><b>/</b> @ViewData["Title"]</div>
+            <div class="tc-admin-profile"><span class="tc-admin-avatar">@((ViewBag.AdminName ?? "A").ToString().Substring(0, 1).ToUpper())</span><span>Hi, <strong>@(ViewBag.AdminName ?? "Admin")</strong></span></div>
+        </header>
+        <main role="main" class="tc-admin-content flex-grow-1">
             @RenderBody()
         </main>
+        <footer class="tc-admin-footer"><span>&copy; 2026 TripCraft Admin Console</span><a asp-controller="Home" asp-action="Index" target="_blank">Go to Live Website &#8599;</a></footer>
     </div>
-
-    <footer class="tc-admin-footer">
-        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center py-3">
-            <span>&copy; 2026 TripCraft Admin Console</span>
-            <a asp-controller="Home" asp-action="Index" target="_blank">Go to Live Website &#8599;</a>
-        </div>
-    </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        const adminSidebar = document.getElementById('adminSidebar');
+        const adminBackdrop = document.getElementById('adminBackdrop');
+        const adminMenuToggle = document.getElementById('adminMenuToggle');
+        function toggleAdminMenu(open) {
+            adminSidebar.classList.toggle('is-open', open);
+            adminBackdrop.classList.toggle('is-visible', open);
+            adminMenuToggle.setAttribute('aria-expanded', open);
+        }
+        adminMenuToggle.addEventListener('click', () => toggleAdminMenu(!adminSidebar.classList.contains('is-open')));
+        adminBackdrop.addEventListener('click', () => toggleAdminMenu(false));
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

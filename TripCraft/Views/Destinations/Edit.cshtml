@@ -1,58 +1,38 @@
 ﻿@model TripCraft.Models.Destination
-
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Edit Destination";
+    var currentImage = string.IsNullOrEmpty(Model.ImageUrl) ? Url.Content("~/images/pkg-dubai.jpg") : Model.ImageUrl;
 }
 
-<h3>Edit Destination</h3>
+<section class="tc-form-page-header">
+    <div><span class="tc-page-eyebrow">Content workspace</span><h1 class="tc-admin-page-title">Edit destination</h1><p class="tc-page-subtitle mb-0">Update how this destination appears on the TripCraft homepage.</p></div>
+    <a asp-action="Index" class="tc-back-link">← Back to destinations</a>
+</section>
 
-<form asp-action="Edit" method="post" enctype="multipart/form-data">
-    @Html.AntiForgeryToken()
-    <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="ImageUrl" />
-
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+<div class="tc-admin-form-layout">
+    <div class="tc-admin-form-card">
+        <div class="tc-admin-form-card-head"><div><span class="tc-form-kicker">Destination details</span><h2>@Model.Name</h2></div><span class="tc-form-required">ID #@Model.Id</span></div>
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" /><input type="hidden" asp-for="ImageUrl" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="tc-form-section-label">Destination information</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label asp-for="Name" class="form-label tc-form-label">Destination name</label><input asp-for="Name" class="form-control tc-form-control" placeholder="e.g. Bali" /><span asp-validation-for="Name" class="text-danger small"></span></div>
+                <div class="col-md-6"><label asp-for="Location" class="form-label tc-form-label">Location</label><input asp-for="Location" class="form-control tc-form-control" placeholder="e.g. Indonesia" /><span asp-validation-for="Location" class="text-danger small"></span></div>
+                <div class="col-12"><label asp-for="Description" class="form-label tc-form-label">Description</label><textarea asp-for="Description" class="form-control tc-form-control" rows="4" placeholder="A short introduction to this destination..."></textarea><span asp-validation-for="Description" class="text-danger small"></span></div>
+            </div>
+            <div class="tc-form-section-label mt-4">Display settings</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label asp-for="StartingPrice" class="form-label tc-form-label">Starting price</label><div class="tc-input-prefix"><span>₹</span><input asp-for="StartingPrice" class="form-control tc-form-control" type="number" step="0.01" placeholder="25,000" /></div><small class="tc-field-hint">Shown as the starting price to travelers.</small></div>
+                <div class="col-md-6"><label asp-for="DisplayOrder" class="form-label tc-form-label">Display order</label><input asp-for="DisplayOrder" class="form-control tc-form-control" type="number" placeholder="01" /><small class="tc-field-hint">Lower numbers appear first.</small></div>
+                <div class="col-12"><label class="form-label tc-form-label">Destination image</label><div class="tc-current-image"><img src="@currentImage" alt="@Model.Name" /><div><strong>Current destination image</strong><small>Upload a new image below to replace it.</small></div></div><input type="file" name="imageFile" class="form-control tc-form-control mt-3" accept="image/*" /></div>
+            </div>
+            <div class="tc-form-submit-row"><label class="tc-checkbox-label"><input asp-for="IsActive" /><span>Feature this destination on the home page</span></label><div class="tc-form-buttons"><a asp-action="Index" class="btn tc-btn-outline">Cancel</a><button type="submit" class="btn tc-btn-primary">Update destination <span>→</span></button></div></div>
+        </form>
     </div>
+    <aside class="tc-admin-form-tip"><span class="tc-form-tip-icon">◎</span><span class="tc-form-kicker">Destination preview</span><h2>@Model.Name</h2><p>Keep the destination image bright and the description concise so visitors can scan it quickly.</p><div class="tc-form-tip-list"><div><b>ORDER</b><span>#@Model.DisplayOrder</span></div><div><b>LIVE</b><span class="tc-tip-active">@(Model.IsActive ? "Visible on home" : "Hidden from home")</span></div></div></aside>
+</div>
 
-    <div class="mb-3">
-        <label asp-for="Location" class="form-label"></label>
-        <input asp-for="Location" class="form-control" />
-        <span asp-validation-for="Location" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="StartingPrice" class="form-label"></label>
-        <input asp-for="StartingPrice" class="form-control" type="number" step="0.01" />
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Current Image</label><br />
-        @if (!string.IsNullOrEmpty(Model.ImageUrl))
-        {
-            <img src="@Model.ImageUrl" alt="@Model.Name" style="width:120px;height:80px;object-fit:cover;border-radius:6px;margin-bottom:8px;" />
-        }
-        <input type="file" name="imageFile" class="form-control" accept="image/*" />
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="DisplayOrder" class="form-label"></label>
-        <input asp-for="DisplayOrder" class="form-control" type="number" />
-    </div>
-
-    <div class="form-check mb-3">
-        <input asp-for="IsActive" class="form-check-input" />
-        <label asp-for="IsActive" class="form-check-label">Active</label>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Update</button>
-    <a asp-action="Index" class="btn btn-secondary">Back</a>
-</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

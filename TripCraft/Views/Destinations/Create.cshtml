@@ -5,48 +5,108 @@
     ViewData["Title"] = "Add Destination";
 }
 
-<h3>Add Destination</h3>
+<section class="tc-form-page-header">
+    <div>
+        <span class="tc-page-eyebrow">Content workspace</span>
+        <h1 class="tc-admin-page-title">Add destination</h1>
+        <p class="tc-page-subtitle mb-0">Create a destination that inspires travelers to start planning.</p>
+    </div>
+    <a asp-action="Index" class="tc-back-link">← Back to destinations</a>
+</section>
 
-<form asp-action="Create" method="post" enctype="multipart/form-data">
-    @Html.AntiForgeryToken()
+<div class="tc-admin-form-layout">
+    <div class="tc-admin-form-card">
+        <div class="tc-admin-form-card-head">
+            <div>
+                <span class="tc-form-kicker">New destination</span>
+                <h2>Destination details</h2>
+            </div>
+            <span class="tc-form-required">* Required</span>
+        </div>
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+            <div class="tc-form-section-label">Destination information</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label tc-form-label">Destination name</label>
+                    <input asp-for="Name" class="form-control tc-form-control" placeholder="e.g. Bali" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label tc-form-label">Location</label>
+                    <input asp-for="Location" class="form-control tc-form-control" placeholder="e.g. Indonesia" />
+                    <span asp-validation-for="Location" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label tc-form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control tc-form-control" rows="4" placeholder="Write a short introduction to this destination..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="tc-form-section-label mt-4">Display settings</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="StartingPrice" class="form-label tc-form-label">Starting price</label>
+                    <div class="tc-input-prefix">
+                        <span>₹</span>
+                        <input asp-for="StartingPrice" class="form-control tc-form-control" type="number" step="0.01" placeholder="25,000" />
+                    </div>
+                    <small class="tc-field-hint">The starting price shown to travelers.</small>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DisplayOrder" class="form-label tc-form-label">Display order</label>
+                    <input asp-for="DisplayOrder" class="form-control tc-form-control" type="number" placeholder="01" />
+                    <small class="tc-field-hint">Lower numbers appear first on the homepage.</small>
+                </div>
+                <div class="col-12">
+                    <label class="form-label tc-form-label">Destination image</label>
+                    <div class="tc-file-upload">
+                        <input type="file" name="imageFile" accept="image/*" />
+                        <span class="tc-file-icon">↑</span>
+                        <strong>Choose a destination image</strong>
+                        <small>JPG, PNG or WEBP · Recommended 1200 × 800px</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tc-form-submit-row">
+                <label class="tc-checkbox-label">
+                    <input asp-for="IsActive" />
+                    <span>Feature this destination on the home page</span>
+                </label>
+                <div class="tc-form-buttons">
+                    <a asp-action="Index" class="btn tc-btn-outline">Cancel</a>
+                    <button type="submit" class="btn tc-btn-primary">Save destination <span>→</span></button>
+                </div>
+            </div>
+        </form>
     </div>
 
-    <div class="mb-3">
-        <label asp-for="Location" class="form-label"></label>
-        <input asp-for="Location" class="form-control" />
-        <span asp-validation-for="Location" class="text-danger"></span>
-    </div>
+    <aside class="tc-admin-form-tip">
+        <span class="tc-form-tip-icon">◎</span>
+        <span class="tc-form-kicker">Create something memorable</span>
+        <h2>Help travelers discover somewhere new.</h2>
+        <p>A strong image, clear location, and concise description make a destination easier to explore.</p>
+        <div class="tc-form-tip-list">
+            <div>
+                <b>01</b>
+                <span>Choose an image with a clear focal point.</span>
+            </div>
+            <div>
+                <b>02</b>
+                <span>Keep the description short and inviting.</span>
+            </div>
+            <div>
+                <b>03</b>
+                <span>Set the display order for your homepage.</span>
+            </div>
+        </div>
+    </aside>
+</div>
 
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="StartingPrice" class="form-label"></label>
-        <input asp-for="StartingPrice" class="form-control" type="number" step="0.01" />
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Image</label>
-        <input type="file" name="imageFile" class="form-control" accept="image/*" />
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="DisplayOrder" class="form-label"></label>
-        <input asp-for="DisplayOrder" class="form-control" type="number" />
-    </div>
-
-    <div class="form-check mb-3">
-        <input asp-for="IsActive" class="form-check-input" />
-        <label asp-for="IsActive" class="form-check-label">Active</label>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Save</button>
-    <a asp-action="Index" class="btn btn-secondary">Back</a>
-</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

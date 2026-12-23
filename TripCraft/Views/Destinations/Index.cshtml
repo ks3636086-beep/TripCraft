@@ -1,50 +1,54 @@
 ﻿@model IEnumerable<TripCraft.Models.Destination>
-
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Popular Destinations";
+    var destinations = Model.ToList();
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Popular Destinations</h3>
-    <a asp-action="Create" class="btn btn-primary">+ Add Destination</a>
+<section class="tc-listing-header">
+    <div>
+        <span class="tc-page-eyebrow">Content workspace</span>
+        <h1 class="tc-admin-page-title">Popular Destinations</h1>
+        <p class="tc-page-subtitle mb-0">Manage the destinations featured on your TripCraft homepage.</p>
+    </div>
+    <a asp-action="Create" class="btn tc-btn-primary tc-listing-primary-action">+ Add Destination</a>
+</section>
+
+<div class="tc-listing-toolbar">
+    <div><strong>@destinations.Count</strong> <span>destinations in your collection</span></div>
+    <span class="tc-listing-status"><i></i> Showing by display order</span>
 </div>
 
-<table class="table table-bordered align-middle">
-    <thead>
-        <tr>
-            <th>Order</th>
-            <th>Image</th>
-            <th>Name</th>
-            <th>Location</th>
-            <th>Starting Price</th>
-            <th>Active</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.DisplayOrder</td>
-                <td>
-                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+<div class="tc-listing-card">
+    @if (!destinations.Any())
+    {
+        <div class="tc-listing-empty"><span>◎</span><h2>No destinations yet</h2><p>Add a destination to feature it on your homepage.</p><a asp-action="Create" class="btn tc-btn-primary">Add destination</a></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tc-listing-table tc-destinations-table align-middle">
+                <thead><tr><th>Order</th><th>Destination</th><th>Location</th><th>Starting price</th><th>Visibility</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in destinations)
                     {
-                        <img src="@item.ImageUrl" alt="@item.Name" style="width:70px;height:45px;object-fit:cover;border-radius:4px;" />
+                        <tr>
+                            <td data-label="Order"><span class="tc-order-number">@item.DisplayOrder.ToString("00")</span></td>
+                            <td data-label="Destination"><div class="tc-listing-identity"><div class="tc-destination-image-wrap">@if (!string.IsNullOrEmpty(item.ImageUrl)) { <img src="@item.ImageUrl" alt="@item.Name" /> } else { <span>◎</span> }</div><div><strong>@item.Name</strong><small>@item.Description</small></div></div></td>
+                            <td data-label="Location"><span class="tc-location-text">⌖ @item.Location</span></td>
+                            <td data-label="Starting price"><strong class="tc-price-text">@(item.StartingPrice.HasValue ? $"₹{item.StartingPrice:N0}" : "-")</strong></td>
+                            <td data-label="Visibility"><span class="tc-visibility @(item.IsActive ? "is-active" : "is-hidden")"><i></i>@(item.IsActive ? "Active" : "Hidden")</span></td>
+                            <td data-label="Actions"><div class="tc-listing-actions">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="tc-listing-action edit">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="tc-listing-action delete" onclick="return confirm('Delete this destination?')">Delete</button>
+                                </form>
+                            </div></td>
+                        </tr>
                     }
-                </td>
-                <td>@item.Name</td>
-                <td>@item.Location</td>
-                <td>@(item.StartingPrice.HasValue ? $"₹{item.StartingPrice:N0}" : "-")</td>
-                <td>@(item.IsActive ? "Yes" : "No")</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
-                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this destination?')">Delete</button>
-                    </form>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

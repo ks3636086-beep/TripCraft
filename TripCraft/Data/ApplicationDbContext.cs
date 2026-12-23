@@ -14,6 +14,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<TripInquiry> TripInquiries => Set<TripInquiry>();
     public DbSet<Destination> Destinations { get; set; }
     public DbSet<Offer> Offers { get; set; }
+
+    public DbSet<CustomTourRequest> CustomTourRequests { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

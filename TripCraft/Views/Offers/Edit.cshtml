@@ -2,51 +2,37 @@
 @{
     ViewData["Title"] = "Edit Offer";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var currentImage = string.IsNullOrWhiteSpace(Model.Image) ? Url.Content("~/images/pkg-dubai.jpg") : (Model.Image.StartsWith("http") || Model.Image.StartsWith("/") ? Model.Image : Url.Content($"~/{Model.Image}"));
 }
 
-<h2 class="mb-4">Edit Offer</h2>
+<section class="tc-form-page-header">
+    <div><span class="tc-page-eyebrow">Marketing workspace</span><h1 class="tc-admin-page-title">Edit offer</h1><p class="tc-page-subtitle mb-0">Keep your offer details fresh and ready for travelers.</p></div>
+    <a asp-action="Index" class="tc-back-link">← Back to offers</a>
+</section>
 
-<form asp-action="Edit" method="post" enctype="multipart/form-data" class="row g-3">
-    @Html.AntiForgeryToken()
-    <input type="hidden" asp-for="Id" />
-    <input type="hidden" asp-for="Image" />
-    <input type="hidden" asp-for="CreatedAt" />
+<div class="tc-admin-form-layout">
+    <div class="tc-admin-form-card">
+        <div class="tc-admin-form-card-head"><div><span class="tc-form-kicker">Update details</span><h2>@Model.Title</h2></div><span class="tc-form-required">ID #@Model.Id</span></div>
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" /><input type="hidden" asp-for="Image" /><input type="hidden" asp-for="CreatedAt" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <div class="tc-form-section-label">Basic information</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label asp-for="Title" class="form-label tc-form-label">Offer title</label><input asp-for="Title" class="form-control tc-form-control" required /><span asp-validation-for="Title" class="text-danger small"></span></div>
+                <div class="col-md-3"><label asp-for="BadgeText" class="form-label tc-form-label">Badge text</label><input asp-for="BadgeText" class="form-control tc-form-control" required /><span asp-validation-for="BadgeText" class="text-danger small"></span></div>
+                <div class="col-md-3"><label asp-for="Category" class="form-label tc-form-label">Category</label><select asp-for="Category" class="form-select tc-form-control"><option value="flight">Flight</option><option value="hotels">Hotels</option><option value="cab">Cab</option><option value="holidays">Holidays</option></select></div>
+                <div class="col-12"><label asp-for="Description" class="form-label tc-form-label">Short description</label><textarea asp-for="Description" class="form-control tc-form-control" rows="4" required></textarea><span asp-validation-for="Description" class="text-danger small"></span></div>
+            </div>
+            <div class="tc-form-section-label mt-4">Offer media &amp; link</div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label tc-form-label">Current image</label><div class="tc-current-image"><img src="@currentImage" alt="@Model.Title" /><div><strong>Offer cover image</strong><small>Upload a new image below to replace it.</small></div></div><label class="form-label tc-form-label mt-3">Replace image <span class="tc-optional">(optional)</span></label><input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control tc-form-control" /></div>
+                <div class="col-md-6"><label asp-for="LinkUrl" class="form-label tc-form-label">Offer link</label><input asp-for="LinkUrl" class="form-control tc-form-control" /><small class="tc-field-hint">Where should travelers go after selecting this offer?</small></div>
+            </div>
+            <div class="tc-form-submit-row"><label class="tc-checkbox-label"><input asp-for="IsActive" /><span>Show this offer on the home page</span></label><div class="tc-form-buttons"><a asp-action="Index" class="btn tc-btn-outline">Cancel</a><button type="submit" class="btn tc-btn-primary">Update offer <span>→</span></button></div></div>
+        </form>
+    </div>
+    <aside class="tc-admin-form-tip"><span class="tc-form-tip-icon">✓</span><span class="tc-form-kicker">Editing offer</span><h2>Small updates, big impact.</h2><p>Review your copy and visibility before saving changes. Your update will reflect wherever this offer is shown.</p><div class="tc-form-tip-list"><div><b>LIVE</b><span class="tc-tip-active">@(Model.IsActive ? "Currently visible on home" : "Currently hidden from home")</span></div><div><b>TAG</b><span>@Model.BadgeText</span></div></div></aside>
+</div>
 
-    <div class="col-md-6">
-        <label asp-for="Title" class="form-label"></label>
-        <input asp-for="Title" class="form-control" required />
-    </div>
-    <div class="col-md-3">
-        <label asp-for="BadgeText" class="form-label"></label>
-        <input asp-for="BadgeText" class="form-control" required />
-    </div>
-    <div class="col-md-3">
-        <label asp-for="Category" class="form-label"></label>
-        <select asp-for="Category" class="form-select">
-            <option value="flight">flight</option>
-            <option value="hotels">hotels</option>
-            <option value="cab">cab</option>
-            <option value="holidays">holidays</option>
-        </select>
-    </div>
-    <div class="col-md-6">
-        <git class="form-label">Replace Image (optional)</git label>
-        <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
-    </div>
-    <div class="col-md-6">
-        <label asp-for="LinkUrl" class="form-label"></label>
-        <input asp-for="LinkUrl" class="form-control" />
-    </div>
-    <div class="col-12">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description" class="form-control" rows="2" required></textarea>
-    </div>
-    <div class="col-12 form-check ms-2">
-        <input asp-for="IsActive" class="form-check-input" />
-        <label asp-for="IsActive" class="form-check-label">Active on Home</label>
-    </div>
-    <div class="col-12 d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Update Offer</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-    </div>
-</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,67 @@
+﻿@model List<TripCraft.Models.CustomTourRequest>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Custom Tour Requests";
+    var pendingCount = Model.Count(x => x.Status != "Accepted" && x.Status != "Rejected");
+    var acceptedCount = Model.Count(x => x.Status == "Accepted");
+}
+
+<section class="tc-requests-header">
+    <div>
+        <span class="tc-page-eyebrow">Customer workspace</span>
+        <h1 class="tc-admin-page-title">Custom tour requests</h1>
+        <p class="tc-page-subtitle mb-0">Review, respond to, and manage personalised travel plans.</p>
+    </div>
+    <div class="tc-requests-header-count"><strong>@Model.Count</strong><span>Total requests</span></div>
+</section>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success tc-admin-alert">✓ @TempData["SuccessMessage"]</div>
+}
+
+<div class="tc-request-stats">
+    <div class="tc-request-stat"><span class="tc-request-stat-icon blue">✉</span><div><small>All requests</small><strong>@Model.Count</strong></div></div>
+    <div class="tc-request-stat"><span class="tc-request-stat-icon amber">◷</span><div><small>Awaiting response</small><strong>@pendingCount</strong></div></div>
+    <div class="tc-request-stat"><span class="tc-request-stat-icon green">✓</span><div><small>Accepted</small><strong>@acceptedCount</strong></div></div>
+</div>
+
+<div class="tc-requests-panel">
+    <div class="tc-requests-panel-head"><div><h2>Recent requests</h2><p>Latest custom tour enquiries from your customers</p></div><span class="tc-live-dot">Live data</span></div>
+    @if (!Model.Any())
+    {
+        <div class="tc-empty-requests"><span>✈</span><h3>No custom tour requests yet</h3><p>New personalised trip enquiries will appear here.</p></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tc-requests-table align-middle">
+                <thead><tr><th>Request</th><th>Destination</th><th>Travel plan</th><th>Stay / budget</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var badgeClass = item.Status switch
+                        {
+                            "Accepted" => "accepted",
+                            "Rejected" => "rejected",
+                            "Quoted" => "quoted",
+                            _ => "pending"
+                        };
+                        <tr>
+                            <td data-label="Request"><div class="tc-request-customer"><span class="tc-request-avatar">@item.Name.Substring(0, 1).ToUpper()</span><div><strong>@item.Name</strong><small>@item.Email</small><small>@item.Phone</small></div></div></td>
+                            <td data-label="Destination"><strong class="tc-destination">@item.Destination</strong></td>
+                            <td data-label="Travel plan"><strong>@item.TravelDate.ToString("dd MMM yyyy")</strong><small class="tc-table-muted">@item.Days days · @item.Travelers travellers</small></td>
+                            <td data-label="Stay / budget"><strong>@item.HotelType</strong><small class="tc-table-muted">@item.BudgetRange</small></td>
+                            <td data-label="Status"><span class="tc-request-status @badgeClass"><i></i>@item.Status</span></td>
+                            <td data-label="Actions"><div class="tc-request-actions">
+                                <form asp-action="UpdateStatus" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.Id" /><input type="hidden" name="status" value="Accepted" /><button type="submit" class="tc-action-btn accept" title="Accept request">✓</button></form>
+                                <form asp-action="UpdateStatus" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.Id" /><input type="hidden" name="status" value="Rejected" /><button type="submit" class="tc-action-btn reject" title="Reject request">×</button></form>
+                                <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this request?');">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.Id" /><button type="submit" class="tc-action-btn delete" title="Delete request">⌫</button></form>
+                            </div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

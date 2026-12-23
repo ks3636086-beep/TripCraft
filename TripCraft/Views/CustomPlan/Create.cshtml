@@ -1,0 +1,140 @@
+﻿@model TripCraft.Models.CustomTourRequest
+@using TripCraft.Models
+@{
+    ViewData["Title"] = "Customize Your Tour Plan";
+    var destinations = ViewBag.Destinations as List<Destination> ?? new List<Destination>();
+}
+
+<section class="tc-custom-plan-hero">
+    <div>
+        <h1 class="tc-custom-plan-title">Your trip,<br /><em>your way.</em></h1>
+        <p class="tc-page-subtitle">Tell us what you have in mind and our travel experts will shape it into an unforgettable experience.</p>
+    </div>
+    <div class="tc-custom-plan-steps" aria-label="Trip planning steps">
+        <span class="is-active">01 <small>Tell us</small></span>
+        <i></i>
+        <span>02 <small>We craft</small></span>
+        <i></i>
+        <span>03 <small>You travel</small></span>
+    </div>
+</section>
+
+<div class="tc-custom-plan-layout">
+    <div class="tc-custom-plan-form-card">
+        <div class="tc-form-heading">
+            <div><span class="tc-form-kicker">Start planning</span><h2>Share your travel details</h2></div>
+            <span class="tc-form-required">* Required</span>
+        </div>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+            <div class="tc-form-section-label">Contact information</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label tc-form-label">Your name</label>
+                    <input asp-for="Name" class="form-control tc-form-control" placeholder="Enter your full name" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label tc-form-label">Email address</label>
+                    <input asp-for="Email" type="email" class="form-control tc-form-control" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Phone" class="form-label tc-form-label">Phone number</label>
+                    <input asp-for="Phone" class="form-control tc-form-control" placeholder="+91 98765 43210" />
+                    <span asp-validation-for="Phone" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Destination" class="form-label tc-form-label">Dream destination</label>
+                    <input asp-for="Destination" list="destinationList" class="form-control tc-form-control" placeholder="e.g. Goa, Manali" />
+                    <datalist id="destinationList">
+                        @foreach (var d in destinations)
+                        {
+                            <option value="@d.Name"></option>
+                        }
+                    </datalist>
+                    <span asp-validation-for="Destination" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="tc-form-section-label mt-4">Trip preferences</div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="TravelDate" class="form-label tc-form-label">Travel date</label>
+                    <input asp-for="TravelDate" type="date" class="form-control tc-form-control" />
+                    <span asp-validation-for="TravelDate" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Days" class="form-label tc-form-label">Duration</label>
+                    <div class="tc-input-suffix"><input asp-for="Days" id="daysInput" type="number" min="1" max="30" class="form-control tc-form-control" placeholder="5" /><span>days</span></div>
+                    <span asp-validation-for="Days" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Travelers" class="form-label tc-form-label">Travelers</label>
+                    <div class="tc-input-suffix"><input asp-for="Travelers" id="travelersInput" type="number" min="1" max="50" class="form-control tc-form-control" placeholder="2" /><span>people</span></div>
+                    <span asp-validation-for="Travelers" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="HotelType" class="form-label tc-form-label">Stay preference</label>
+                    <select asp-for="HotelType" id="hotelSelect" class="form-select tc-form-control">
+                        <option value="3-Star">3-Star</option>
+                        <option value="4-Star">4-Star</option>
+                        <option value="5-Star">5-Star</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="BudgetRange" class="form-label tc-form-label">Estimated budget</label>
+                    <select asp-for="BudgetRange" class="form-select tc-form-control">
+                        <option value="₹25,000 - ₹50,000">₹25,000 - ₹50,000</option>
+                        <option value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</option>
+                        <option value="₹1,00,000+">₹1,00,000+</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Notes" class="form-label tc-form-label">Anything else we should know?</label>
+                    <textarea asp-for="Notes" rows="4" class="form-control tc-form-control" placeholder="Food preferences, activities, departure city, special requests..."></textarea>
+                </div>
+            </div>
+
+            <div class="tc-form-submit-row">
+                <p><span>✦</span> A travel expert will contact you shortly.</p>
+                <button type="submit" class="btn tc-btn-primary">Create my plan <span>→</span></button>
+            </div>
+        </form>
+    </div>
+
+    <aside class="tc-custom-plan-summary">
+        <div class="tc-summary-icon">✈</div>
+        <span class="tc-form-kicker">Your estimate</span>
+        <h2>Travel made personal.</h2>
+        <p>Choose your stay, dates, and group size. We will use these details to prepare a plan that fits you.</p>
+        <div class="tc-estimate-box">
+            <span>Estimated starting budget</span>
+            <strong id="estimateOutput">₹0</strong>
+            <small>Based on duration, travelers and hotel category</small>
+        </div>
+        <div class="tc-summary-perks"><div><span>✓</span> Personalised itinerary</div><div><span>✓</span> Transparent recommendations</div><div><span>✓</span> No obligation to book</div></div>
+    </aside>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const rates = { "3-Star": 2500, "4-Star": 4500, "5-Star": 8000 };
+        const daysEl = document.getElementById("daysInput");
+        const travelersEl = document.getElementById("travelersInput");
+        const hotelEl = document.getElementById("hotelSelect");
+        const outEl = document.getElementById("estimateOutput");
+        function updateEstimate() {
+            const days = Math.max(1, parseInt(daysEl.value || 1, 10));
+            const travelers = Math.max(1, parseInt(travelersEl.value || 1, 10));
+            const rate = rates[hotelEl.value] || 2500;
+            outEl.textContent = "₹" + (days * travelers * rate).toLocaleString("en-IN");
+        }
+        [daysEl, travelersEl, hotelEl].forEach(el => el.addEventListener("input", updateEstimate));
+        updateEstimate();
+    </script>
+}

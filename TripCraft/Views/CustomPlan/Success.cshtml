@@ -1,0 +1,25 @@
+﻿@model TripCraft.Models.CustomTourRequest
+@{
+    ViewData["Title"] = "Tour Request Submitted";
+}
+
+<section class="container py-5">
+    <div class="alert alert-success">
+        @(TempData["SuccessMessage"] ?? "Your customized tour request has been submitted!")
+    </div>
+
+    <div class="card p-4">
+        <h3 class="mb-3">Request Summary (#@Model.Id)</h3>
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Destination:</strong> @Model.Destination</p>
+        <p><strong>Travel Date:</strong> @Model.TravelDate.ToString("dd MMM yyyy")</p>
+        <p><strong>Duration:</strong> @Model.Days Days | <strong>Travelers:</strong> @Model.Travelers</p>
+        <p><strong>Hotel Type:</strong> @Model.HotelType | <strong>Budget Range:</strong> @Model.BudgetRange</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+
+        <div class="mt-3">
+            <a asp-controller="CustomPlan" asp-action="Create" class="btn btn-primary">Submit Another Plan</a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Back to Home</a>
+        </div>
+    </div>
+</section>
