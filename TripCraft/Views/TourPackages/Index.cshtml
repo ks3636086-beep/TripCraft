@@ -218,9 +218,9 @@ else
                             }
 
                             <div class="tc-web-pkg-footer">
-                                <div class="tc-web-pkg-perks">
-                                    <span>&#10003; Verified Stays</span>
-                                </div>
+                                <a class="btn btn-sm tc-btn-outline" asp-controller="TourPackages" asp-action="Details" asp-route-id="@item.Id">
+                                    View Details
+                                </a>
                                 <a class="btn btn-sm tc-btn-primary" asp-controller="TripInquiries" asp-action="Create" asp-route-tourPackageId="@item.Id">
                                     Inquire Now &rarr;
                                 </a>

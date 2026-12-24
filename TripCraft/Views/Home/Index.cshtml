@@ -5,8 +5,12 @@
 
 <!-- Hero Section -->
 <section class="tc-hero">
-    <div class="tc-hero-bg" style="background-image: url('@Url.Content("~/images/hero-travel.jpg")');"></div>
-    <div class="tc-hero-overlay"></div>
+    <div class="tc-hero-bg" style="position: absolute; inset: 0; width: 100%; height: 100%; min-height: 480px; overflow: hidden; z-index: 0;">
+        <video autoplay muted loop playsinline preload="metadata" poster="@Url.Content("~/images/hero-travel.jpg")" style="position: absolute; inset: 0; width: 100%; height: 100%; min-height: 480px; object-fit: cover; display: block;">
+            <source src="@Url.Content("~/videos/herovdo.mp4")" type="video/mp4" />
+        </video>
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.50) 52%, rgba(255,255,255,0.18) 100%); pointer-events: none;"></div>
+    </div>
 
     <div class="container position-relative tc-hero-content">
         <div class="row align-items-center gy-4">

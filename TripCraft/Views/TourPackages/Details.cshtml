@@ -1,0 +1,216 @@
+﻿@model TripCraft.Models.TourPackage
+
+@{
+    ViewData["Title"] = Model.Title;
+    string imgSrc = "/images/pkg-bali.jpg";
+    if (!string.IsNullOrWhiteSpace(Model.Image))
+    {
+        var t = Model.Image.Trim();
+        imgSrc = (t.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                  t.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+                  t.StartsWith("/"))
+            ? t
+            : (t.StartsWith("~/") ? Url.Content(t) : Url.Content("~/images/" + t));
+    }
+}
+
+<!-- Package Header Banner -->
+<section class="tc-pkg-banner mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="tc-privacy-pill">@Model.Days Days / @Model.Nights Nights</span>
+            <h1 class="tc-privacy-title mt-2 mb-1">@Model.Title</h1>
+            <p class="tc-privacy-subtitle mb-0">&#128205; @Model.Destination</p>
+        </div>
+        <div class="text-md-end">
+            <span class="d-block small opacity-75">Starting Price</span>
+            <h2 class="fw-bold mb-2">₹@Model.Price.ToString("N0") <small class="fs-6 fw-normal">/ person</small></h2>
+            <a class="btn tc-btn-white btn-sm" asp-action="Index">&larr; All Packages</a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <!-- Left Column: Image + Details -->
+    <div class="col-lg-8">
+        <div class="tc-info-card mb-4 p-0 overflow-hidden">
+            <img src="@imgSrc" alt="@Model.Title" class="w-100" style="max-height: 380px; object-fit: cover;" />
+            <div class="p-4">
+                <h4 class="tc-info-title">Package Overview</h4>
+                <p class="tc-info-text mb-0">
+                    @(string.IsNullOrWhiteSpace(Model.Description)
+                        ? "Curated itinerary with comfortable stays, transfers, and sightseeing."
+                        : Model.Description)
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="tc-info-card h-100">
+                    <h6 class="fw-bold text-success mb-2">&#10003; Includes</h6>
+                    <p class="small text-muted mb-0">@(string.IsNullOrWhiteSpace(Model.Includes) ? "Hotels, breakfast & local sightseeing." : Model.Includes)</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tc-info-card h-100">
+                    <h6 class="fw-bold text-danger mb-2">&#10005; Excludes</h6>
+                    <p class="small text-muted mb-0">@(string.IsNullOrWhiteSpace(Model.Excludes) ? "Personal expenses & airfare (unless stated)." : Model.Excludes)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Weather + 16-Day Forecast -->
+        <div class="tc-info-card mb-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h5 class="tc-info-title mb-0">&#9729; Weather &amp; Packing Tip</h5>
+                <div class="d-flex gap-2 align-items-center">
+                    <input type="date" id="travelDateInput" class="form-control form-control-sm tc-form-control"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.AddDays(15).ToString("yyyy-MM-dd")" />
+                    <button type="button" id="btnCheckWeather" class="btn btn-sm tc-btn-primary text-nowrap">Check</button>
+                </div>
+            </div>
+            <div id="weatherBox" class="small text-muted">Loading live weather for @Model.Destination...</div>
+        </div>
+
+        <!-- Distance & Drive Time (OSRM) -->
+        <div class="tc-info-card">
+            <h5 class="tc-info-title mb-3">&#128663; Distance &amp; Drive Time</h5>
+            <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                    <input type="text" id="fromCityInput" class="form-control tc-form-control" placeholder="From City (e.g. Gorakhpur)" />
+                </div>
+                <div class="col-sm-3 d-grid">
+                    <button type="button" id="btnCalcDistance" class="btn tc-btn-primary">Calculate</button>
+                </div>
+                <div class="col-sm-3 d-grid">
+                    <button type="button" id="btnUseMyLoc" class="btn tc-btn-outline">Use My Location</button>
+                </div>
+            </div>
+            <div id="distanceBox" class="small text-muted">Enter your city or click "Use My Location" to see distance to @Model.Destination.</div>
+        </div>
+    </div>
+
+    <!-- Right Column: Dynamic Price Calculator -->
+    <div class="col-lg-4">
+        <div class="tc-info-card sticky-top" style="top: 100px;">
+            <span class="tc-page-eyebrow">Quick Estimate</span>
+            <h4 class="tc-info-title mb-3">Price Calculator</h4>
+
+            <div class="mb-3">
+                <label for="travelersCount" class="form-label tc-form-label">Number of Travelers</label>
+                <input type="number" id="travelersCount" class="form-control tc-form-control" value="2" min="1" max="50" />
+            </div>
+
+            <div class="d-flex justify-content-between small mb-2">
+                <span class="text-muted">Price per person</span>
+                <span class="fw-semibold">₹@Model.Price.ToString("N0")</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="fw-bold">Total Estimate</span>
+                <span class="fs-4 fw-bold tc-text-primary" id="totalPriceText">₹@((Model.Price * 2).ToString("N0"))</span>
+            </div>
+
+            <a class="btn tc-btn-primary w-100 mb-2"
+               asp-controller="TripInquiries" asp-action="Create" asp-route-tourPackageId="@Model.Id">
+                Inquire Now &rarr;
+            </a>
+            <small class="text-muted d-block text-center">Final quote confirmed by our travel planner.</small>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function() {
+            const destination = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Destination));
+            const unitPrice = @Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+            // 1. Dynamic Price Calculator
+            const travelersInput = document.getElementById("travelersCount");
+            const totalPriceText = document.getElementById("totalPriceText");
+            const updatePrice = () => {
+                const count = Math.max(1, parseInt(travelersInput.value || "1", 10));
+                const total = count * unitPrice;
+                totalPriceText.textContent = "₹" + total.toLocaleString("en-IN");
+            };
+            travelersInput.addEventListener("input", updatePrice);
+
+            // 2. Open-Meteo Weather (Live + 16-day Travel Date)
+            const weatherBox = document.getElementById("weatherBox");
+            const dateInput = document.getElementById("travelDateInput");
+            const loadWeather = async () => {
+                weatherBox.innerHTML = "Fetching weather...";
+                const dateVal = dateInput.value ? `&travelDate=${encodeURIComponent(dateInput.value)}` : "";
+                try {
+                    const res = await fetch(`/Weather/GetForecast?destination=${encodeURIComponent(destination)}${dateVal}`);
+                    const data = await res.json();
+                    if (!data.ok) {
+                        weatherBox.innerHTML = `<span class="text-danger">${data.message}</span>`;
+                        return;
+                    }
+                    let html = `<div class="p-3 rounded-3 bg-light border mb-2">
+                                <strong>Now in ${data.place}:</strong> ${data.current.temp}°C &bull; ${data.current.condition}
+                                &bull; Humidity ${data.current.humidity}% &bull; Wind ${data.current.wind} km/h
+                                <div class="text-primary mt-1"><strong>Packing Tip:</strong> ${data.current.packingTip}</div>
+                            </div>`;
+                    if (data.selected) {
+                        html += `<div class="p-3 rounded-3 bg-primary-subtle border">
+                                    <strong>On ${data.selected.date}:</strong> ${data.selected.minTemp}°C – ${data.selected.maxTemp}°C &bull; ${data.selected.condition}
+                                    <div class="mt-1"><strong>Packing Tip:</strong> ${data.selected.packingTip}</div>
+                                </div>`;
+                    }
+                    weatherBox.innerHTML = html;
+                } catch {
+                    weatherBox.innerHTML = `<span class="text-danger">Weather load karne mein error aaya.</span>`;
+                }
+            };
+            document.getElementById("btnCheckWeather").addEventListener("click", loadWeather);
+            loadWeather();
+
+            // 3. OSRM Distance & Drive Time
+            const distanceBox = document.getElementById("distanceBox");
+            const fromCityInput = document.getElementById("fromCityInput");
+            const fetchDistance = async (params) => {
+                distanceBox.innerHTML = "Calculating route...";
+                try {
+                    const res = await fetch(`/Weather/GetDistance?${params}&destination=${encodeURIComponent(destination)}`);
+                    const data = await res.json();
+                    if (!data.ok) {
+                        distanceBox.innerHTML = `<span class="text-danger">${data.message}</span>`;
+                        return;
+                    }
+                    distanceBox.innerHTML = `<div class="p-3 rounded-3 bg-light border">
+                                <strong>${data.from} &rarr; ${data.to}</strong><br />
+                                Distance: <strong>${data.distanceKm} km</strong> &bull; Approx. Drive Time: <strong>${data.durationText}</strong>
+                            </div>`;
+                } catch {
+                    distanceBox.innerHTML = `<span class="text-danger">Distance calculate karne mein error aaya.</span>`;
+                }
+            };
+
+            document.getElementById("btnCalcDistance").addEventListener("click", () => {
+                const city = fromCityInput.value.trim();
+                if (!city) {
+                    distanceBox.innerHTML = `<span class="text-danger">Please From City naam daalein.</span>`;
+                    return;
+                }
+                fetchDistance(`fromCity=${encodeURIComponent(city)}`);
+            });
+
+            document.getElementById("btnUseMyLoc").addEventListener("click", () => {
+                if (!navigator.geolocation) {
+                    distanceBox.innerHTML = `<span class="text-danger">Browser geolocation support nahi karta.</span>`;
+                    return;
+                }
+                distanceBox.innerHTML = "Getting your location...";
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => fetchDistance(`fromLat=${pos.coords.latitude}&fromLon=${pos.coords.longitude}`),
+                    () => distanceBox.innerHTML = `<span class="text-danger">Location permission deny ho gayi. Manual city daalein.</span>`
+                );
+            });
+        })();
+    </script>
+}

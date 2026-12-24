@@ -62,6 +62,21 @@ public class TourPackagesController : Controller
         return View(packages);
     }
 
+    // GET: /TourPackages/Details/5
+    [HttpGet]
+    public async Task<IActionResult> Details(int id)
+    {
+        var package = await _context.TourPackages
+            .FirstOrDefaultAsync(p => p.Id == id && p.IsActive);
+
+        if (package == null)
+        {
+            return NotFound();
+        }
+
+        return View(package);
+    }
+
     public IActionResult Create()
     {
         return View();
